@@ -4,6 +4,7 @@ import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.utils.extensions.chatComponent
+import com.mojang.blaze3d.platform.ClipboardManager
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.network.chat.Component
@@ -116,6 +117,13 @@ object ChatUtils {
         val characterCount = if (characterWidth > 0) (chatWidth / characterWidth).coerceAtLeast(1).coerceAtMost(200) else 50
 
         return character.repeat(characterCount)
+    }
+
+    /**
+     * Copies the string to the clipboard
+     */
+    fun copyToClipboard(message: String) {
+        ClipboardManager().clipboard = message.removeFormatting()
     }
 
 }

@@ -24,6 +24,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_4_0)
     }
 
+    var copyDyeToClipboard by boolean(false) {
+        this.name = Translated("Copy dye drops to clipboard")
+        this.description = Translated("Copies the WOW! or SUPER WOW! dye message to clipboard when you drop a dye. If you have a custom dye drop message, copies that instead.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
     init {
         separator {
             this.title = "Custom Dye Message"

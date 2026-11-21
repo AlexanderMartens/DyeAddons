@@ -7,6 +7,7 @@ import anlg.dyeaddons.events.EventBus
 import anlg.dyeaddons.events.models.ChatModifyEvent
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.settings.categories.Dyes
+import anlg.dyeaddons.utils.ChatUtils
 import anlg.dyeaddons.utils.ChatUtils.removeFormatting
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.StringUtils
@@ -53,6 +54,10 @@ object CustomDyeMessage {
             .replace("{an}", an)
             .replace("&", "§")
 
+        if (Dyes.copyDyeToClipboard) {
+            ChatUtils.copyToClipboard(customDyeMessage)
+            ChatUtils.addLocalChatMessage("Copied dye message to clipboard!", true)
+        }
         event.modifiedMessage = Component.literal(customDyeMessage)
     }
 }

@@ -1,5 +1,9 @@
 package anlg.dyeaddons.events.commands
 
+/*import anlg.dyeaddons.events.EventBus
+import anlg.dyeaddons.events.models.ChatEvent
+import anlg.dyeaddons.events.models.ChatModifyEvent
+import anlg.dyeaddons.utils.ChatUtils.removeFormatting*/
 import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.config.ConfigManager
@@ -126,20 +130,24 @@ object DyesCommand {
                         )
                     )
                 )
+                /*
                 .then(literal("testchatmessage")
                     .then(ClientCommands.argument("message", StringArgumentType.greedyString())
                         .executes { context ->
-                            val message = StringArgumentType.getString(context, "message")
+                            val message = StringArgumentType.getString(context, "message").replace("&", "§")
 
                             ChatUtils.addLocalChatMessage(message)
-                            //EventBus.publish(ChatEvent(
-                            //    Component.literal(message),
-                            //    message,
-                            //    message.removeFormatting()))
+                            EventBus.publish(
+                                ChatEvent(
+                                    Component.literal(message),
+                                    message,
+                                    message.removeFormatting()
+                                )
+                            )
                             1
                         }
                     )
-                )
+                )*/
             )
         }
     }

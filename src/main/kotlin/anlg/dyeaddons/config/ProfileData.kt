@@ -69,7 +69,28 @@ class ProfileData {
      * @param dye The dye for the multiplier
      */
     fun getDyeMultiplier(dye: Dye): Float {
-        val stats = dyeData[dye]?.statistics ?: return 1.0f
+        val magicFindDyes = listOf(
+            Dye.AQUAMARINE,
+            Dye.BONE,
+            Dye.BRICK_RED,
+            Dye.BYZANTIUM,
+            Dye.CARMINE,
+            Dye.CELADON,
+            Dye.CELESTE,
+            Dye.CYCLAMEN,
+            Dye.FLAME,
+            Dye.ICEBERG,
+            Dye.MATCHA,
+            Dye.MIDNIGHT,
+            Dye.MYTHOLOGICAL,
+            Dye.PEARLESCENT,
+            Dye.PELT,
+            Dye.PERIWINKLE,
+            Dye.SANGRIA)
+        val overbloomDyes = listOf(
+            Dye.DUNG,
+            Dye.WILD_STRAWBERRY
+        )
 
         val multipliers = mutableListOf<DyeMultiplier>()
 
@@ -81,10 +102,10 @@ class ProfileData {
         if (dye != Dye.DARK_PURPLE)
             multipliers.add(DyeMultiplier.PAINT_PALETTE)
 
-        if (stats.keys.contains("Magic Find"))
+        if (dye in magicFindDyes)
             multipliers.add(DyeMultiplier.MAGIC_FIND)
 
-        if (stats.keys.contains("Overbloom"))
+        if (dye in overbloomDyes)
             multipliers.add(DyeMultiplier.OVERBLOOM)
 
         if (RngMeter.entries.any { it.dye == dye })

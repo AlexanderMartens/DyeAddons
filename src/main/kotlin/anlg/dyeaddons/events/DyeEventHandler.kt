@@ -81,6 +81,11 @@ object DyeEventHandler {
 
         val dye = Dye.fromValue(dyeName) ?: return
 
+        if (Dyes.copyDyeToClipboard && !Dyes.customDyeMessageToggle) {
+            ChatUtils.copyToClipboard(event.unformattedText)
+            ChatUtils.addLocalChatMessage("Copied dye message to clipboard!", true)
+        }
+
         RngMeter.guaranteedDye(dye) // Always increment progress by 100% regardless if it gets deleted
 
         if (cloverModifier == 0) {
