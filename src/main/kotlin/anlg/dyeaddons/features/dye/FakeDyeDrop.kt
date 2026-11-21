@@ -150,7 +150,7 @@ object FakeDyeDrop {
             if (dye in listOf(Dye.DUNG, Dye.WILD_STRAWBERRY)) {
                 "${ColorCodes.YELLOW}(+${"%.2f".format(magicFind).trimEnd('0').trimEnd('.')}☀)"
             } else {
-                "${ColorCodes.AQUA}(+${magicFind.toInt()}% ★ Magic Find)"
+                "${ColorCodes.AQUA}(+${magicFind.toInt()}★ Magic Find)"
             }
         } else ""
 

@@ -30,26 +30,8 @@ class ProfileData {
      * @param multipliers the multipliers to include
      */
     fun getDyeMultiplier(dye: Dye, vararg multipliers: DyeMultiplier): Float {
-        val stats = dyeData[dye]?.statistics ?: return 1.0f
-
-        val magicFind = if (General.dynamicMagicFind) {
-            DynamicStats.dynamicMagicFind ?: stats["Magic Find"]?.asFloat() ?: 0f
-        } else {
-            stats["Magic Find"]?.asFloat() ?: DynamicStats.dynamicMagicFind ?: 0f
-        }
-        val overbloom = if (General.dynamicOverbloom) {
-            when (dye) {
-                Dye.DUNG -> DynamicStats.dynamicPestOverbloom
-                Dye.WILD_STRAWBERRY -> DynamicStats.dynamicCropOverbloom
-                else -> null
-            } ?: stats["Overbloom"]?.asFloat() ?: 0f
-        } else {
-            stats["Overbloom"]?.asFloat() ?: when (dye) {
-                Dye.DUNG -> DynamicStats.dynamicPestOverbloom
-                Dye.WILD_STRAWBERRY -> DynamicStats.dynamicCropOverbloom
-                else -> null
-            } ?: 0f
-        }
+        val magicFind = getMagicFind(dye, DyeMultiplier.MAGIC_FIND)
+        val overbloom = getMagicFind(dye, DyeMultiplier.OVERBLOOM)
         val meterMultiplier = RngMeter.getDyeMultiplier(dye)?.toFloat() ?: 1.0f
         val miracleChance = dyeModifiers["Miracle Chance"] ?: 0
         val bucketOfDye = dyeModifiers["Bucket Of Dye"] ?: 0
@@ -123,12 +105,19 @@ class ProfileData {
      */
     fun getMagicFind(dye: Dye, type: DyeMultiplier): Float {
         val stats = dyeData[dye]?.statistics ?: return 0f
+        val slayerDyes = listOf(Dye.BRICK_RED, Dye.BYZANTIUM, Dye.CELESTE, Dye.FLAME, Dye.MATCHA, Dye.SANGRIA)
 
         return when (type) {
             DyeMultiplier.MAGIC_FIND -> if (General.dynamicMagicFind) {
-                DynamicStats.dynamicMagicFind ?: stats["Magic Find"]?.asFloat() ?: 0f
+                when (dye) {
+                    in slayerDyes -> DynamicStats.dynamicSlayerMagicFind
+                    else -> DynamicStats.dynamicMagicFind
+                } ?: stats["Magic Find"]?.asFloat() ?: 0f
             } else {
-                stats["Magic Find"]?.asFloat() ?: DynamicStats.dynamicMagicFind ?: 0f
+                stats["Magic Find"]?.asFloat() ?: when (dye) {
+                    in slayerDyes -> DynamicStats.dynamicSlayerMagicFind
+                    else -> DynamicStats.dynamicMagicFind
+                } ?: 0f
             }
             DyeMultiplier.OVERBLOOM -> if (General.dynamicOverbloom) {
                 when (dye) {
