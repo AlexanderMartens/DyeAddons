@@ -67,11 +67,11 @@ object MedalIntegration {
                     DyeAddons.debug("Saved clip for ${event.eventName}", DebugCategories.OTHER)
                 } else {
                     DyeAddons.logger.warn("Medal clip failed for ${event.eventName}: HTTP ${response.statusCode()}")
-                    ChatUtils.addLocalChatMessage("Failed to clip. Medal may not be running.", true)
+                    ChatUtils.addLocalChatMessage("Failed to clip. Medal may not be running or you have auto clipping off.", true)
                 }
             } catch (e: Exception) {
                 DyeAddons.logger.warn("Medal clip failed for ${event.eventName}", e)
-                ChatUtils.addLocalChatMessage("Failed to clip. Medal may not be running.", true)
+                ChatUtils.addLocalChatMessage("Failed to clip. Medal may not be running or you have auto clipping off.", true)
             }
         }
     }

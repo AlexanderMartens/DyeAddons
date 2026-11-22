@@ -6,7 +6,7 @@ As a dye dropped from a mob, midnight dye is affected by magic find.
 
 Method 1: Headless Horseman
 You can spawn headless horseman in the wilderness or graveyard in the hub at night or during the spooky festival.
-Spawn the horseman in an enclosed area and kill it with an aspect of the dragon's ability because it has no cooldown. You can have multiple people spawn and kill it at the same time for better rates.
+Spawn the horseman in an enclosed area and kill it with an aspect of the dragon's ability because it has no cooldown. You can do this with a party for faster kills. The price of the candles can be negated if a 6+ person party splits the cost of the candles.
 
 Method 2: Spooky fishing
 During spooky festival you can fish sea creatures for the dye.

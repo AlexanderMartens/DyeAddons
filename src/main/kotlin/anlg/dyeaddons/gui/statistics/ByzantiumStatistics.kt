@@ -27,6 +27,7 @@ class ByzantiumStatistics(
         StatisticField("T3 Voidgloom Seraph Kills", Parsers.INT, true),
         StatisticField("T4 Voidgloom Seraph Kills", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Metered Dyes", Parsers.INT),
     ),
     Dye.BYZANTIUM,
     requiresApi = true
@@ -53,6 +54,7 @@ class ByzantiumStatistics(
         val t3Kills = context.getMultipliedInt("T3 Voidgloom Seraph Kills")
         val t4Kills = context.getMultipliedInt("T4 Voidgloom Seraph Kills")
         val magicFind = context.getFloat("Magic Find")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val legacyT1Kills = context.getMultipliedInt("T1 Voidgloom Seraph Kills", legacy = true)
         val legacyT2Kills = context.getMultipliedInt("T2 Voidgloom Seraph Kills", legacy = true)
@@ -69,6 +71,6 @@ class ByzantiumStatistics(
                 t3Kills / dye.getDropRate("T3") +
                 t4Kills / dye.getDropRate("T4")) * (1.0 + magicFind / 100.0)
 
-        return legacyProgress + currentProgress
+        return legacyProgress + currentProgress + meteredDyes
     }
 }

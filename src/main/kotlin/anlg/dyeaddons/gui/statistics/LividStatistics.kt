@@ -23,7 +23,9 @@ class LividStatistics(
     Component.literal("Livid Dye"),
     listOf(
         StatisticField("Master Mode Floor 5 S+ Completions", Parsers.INT, true),
-        StatisticField("Kismet Feathers used on Bedrock Chests", Parsers.INT, true)),
+        StatisticField("Kismet Feathers used on Bedrock Chests", Parsers.INT, true),
+        StatisticField("Metered Dyes", Parsers.INT),
+        ),
     Dye.LIVID,
     requiresApi = true
 ) {
@@ -40,8 +42,9 @@ class LividStatistics(
 
         val runs = context.getMultipliedInt("Master Mode Floor 5 S+ Completions")
         val kismets = context.getMultipliedInt("Kismet Feathers used on Bedrock Chests")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val result = (runs + kismets) / dye.getDropRate("M5")
-        return result
+        return result + meteredDyes
     }
 }
