@@ -32,7 +32,8 @@ class DyesScreen(
     private var numCols = 4
     private var numRows = 5
     private var sort = ""
-    private var filter = ""
+    private var filterObtained = ""
+    private var filterSecondary = ""
 
     private var dyePanels = dyes.map { dye ->
         DyePanel(
@@ -66,23 +67,38 @@ class DyesScreen(
         }
     )
 
-    private val filterButton = CycleButton(
+    private val filterObtainedButton = CycleButton(
         1,
         1,
         1,
         1,
         Component.literal("Filter Button"),
-        sorts = listOf("Show all",
-            "Hide Pure Blue/Yellow",
-            "Hide shop dyes",
-            "Obtained dyes",
-            "Unobtained dyes"),
-        currentIndex = when(ConfigManager.data.config.compendiumFilter) {
-            "Show all" -> 0
-            "Hide Pure Blue/Yellow" -> 1
-            "Hide shop dyes" -> 2
-            "Obtained dyes" -> 3
-            "Unobtained dyes" -> 4
+        sorts = listOf("Show All",
+            "Obtained Dyes",
+            "Unobtained Dyes"),
+        currentIndex = when(ConfigManager.data.config.compendiumObtainedFilter) {
+            "Show All" -> 0
+            "Obtained Dyes" -> 1
+            "Unobtained Dyes" -> 2
+            else -> 0
+        }
+    )
+
+    private val filterSecondaryButton = CycleButton(
+        1,
+        1,
+        1,
+        1,
+        Component.literal("Filter Button"),
+        sorts = listOf("Show All",
+            "Hide Raffle Dyes",
+            "Hide Shop Dyes",
+            "Hide Shop and Raffle"),
+        currentIndex = when(ConfigManager.data.config.compendiumSecondaryFilter) {
+            "Show All" -> 0
+            "Hide Raffle Dyes" -> 1
+            "Hide Shop Dyes" -> 2
+            "Hide Shop and Raffle" -> 3
             else -> 0
         }
     )
@@ -126,7 +142,8 @@ class DyesScreen(
             addWidget(panel)
         }
         addRenderableWidget(sortButton)
-        addRenderableWidget(filterButton)
+        addRenderableWidget(filterObtainedButton)
+        addRenderableWidget(filterSecondaryButton)
         addRenderableWidget(progressButton)
         addRenderableWidget(meterButton)
         addRenderableWidget(configButton)
@@ -157,17 +174,26 @@ class DyesScreen(
         ConfigManager.data.config.compendiumSort = sort
 
         // Filter Dyes
-        filter = filterButton.value
-        filteredPanels = when (filter) {
-            "Show all" -> dyePanels
-            "Hide Pure Blue/Yellow" -> dyePanels.filter { it.dye !in listOf(Dye.PURE_BLUE, Dye.PURE_YELLOW) }
-            "Hide shop dyes" -> dyePanels.filter { it.dye !in listOf(Dye.BINGO_BLUE, Dye.CHOCOLATE, Dye.PURE_BLACK, Dye.PURE_WHITE) }
-            "Obtained dyes" -> dyePanels.filter { it.dyesDropped > 0 }
-            "Unobtained dyes" -> dyePanels.filter { it.dyesDropped == 0 }
+        filterObtained = filterObtainedButton.value
+        filteredPanels = when (filterObtained) {
+            "Show All" -> dyePanels
+            "Obtained Dyes" -> dyePanels.filter { it.dyesDropped > 0 }
+            "Unobtained Dyes" -> dyePanels.filter { it.dyesDropped == 0 }
             else -> dyePanels
         }
 
-        ConfigManager.data.config.compendiumFilter = filter
+        ConfigManager.data.config.compendiumObtainedFilter = filterObtained
+
+        filterSecondary = filterSecondaryButton.value
+        filteredPanels = when (filterSecondary) {
+            "Show All" -> filteredPanels
+            "Hide Raffle Dyes" -> filteredPanels.filter { it.dye !in listOf(Dye.PURE_BLUE, Dye.PURE_YELLOW) }
+            "Hide Shop Dyes" -> filteredPanels.filter { it.dye !in listOf(Dye.BINGO_BLUE, Dye.CHOCOLATE, Dye.PURE_BLACK, Dye.PURE_WHITE) }
+            "Hide Shop and Raffle" -> filteredPanels.filter { it.dye !in listOf(Dye.BINGO_BLUE, Dye.CHOCOLATE, Dye.PURE_BLACK, Dye.PURE_WHITE, Dye.PURE_BLUE, Dye.PURE_YELLOW) }
+            else -> filteredPanels
+        }
+
+        ConfigManager.data.config.compendiumSecondaryFilter = filterSecondary
 
         maxScrollOffset = (filteredPanels.size + numCols - 1) / numCols - numRows
         val maxScroll = max(0, maxScrollOffset)
@@ -282,11 +308,16 @@ class DyesScreen(
         sortButton.x = panelX + panelWidth + 4 - sortButton.width
         sortButton.y = panelY + panelHeight
 
-        // Filter Button
-        filterButton.width = textRenderer.width(filterButton.sortText) + 15
-        filterButton.height = 25
-        filterButton.x = panelX
-        filterButton.y = panelY + panelHeight
+        // Filter Buttons
+        filterObtainedButton.width = textRenderer.width(filterObtainedButton.sortText) + 15
+        filterObtainedButton.height = 25
+        filterObtainedButton.x = panelX
+        filterObtainedButton.y = panelY + panelHeight
+
+        filterSecondaryButton.width = textRenderer.width(filterSecondaryButton.sortText) + 15
+        filterSecondaryButton.height = 25
+        filterSecondaryButton.x = filterObtainedButton.x + filterObtainedButton.width
+        filterSecondaryButton.y = panelY + panelHeight
 
         // Progress Button
         progressButton.width = textRenderer.width(progressButton.sortText) + 15
