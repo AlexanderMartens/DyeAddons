@@ -14,9 +14,11 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
@@ -175,6 +177,11 @@ object EventBus {
                 is ArmorStand -> publish(ArmorStandDespawnedEvent(entity))
                 else -> publish(EntityDespawnEvent(entity))
             }
+        }
+
+        AttackEntityCallback.EVENT.register { player, world, hand, entity, hitResult ->
+            publish(EntityHitEvent(player, world, hand, entity, hitResult))
+            InteractionResult.PASS
         }
 
         ClientTickEvents.END_CLIENT_TICK.register {

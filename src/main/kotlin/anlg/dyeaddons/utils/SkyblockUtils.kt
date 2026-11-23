@@ -42,6 +42,11 @@ object SkyblockUtils {
 
     var profileName = ""
 
+    val averagePing: Double
+        get() = mc.debugOverlay.pingLogger.let {
+            List(it.size()) { i -> it[i] }
+        }.takeIf { it.isNotEmpty() }?.average() ?: 0.0
+
     fun init() {
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)

@@ -7,7 +7,10 @@ import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.events.EventBus
 import anlg.dyeaddons.events.models.ChatEvent
+import anlg.dyeaddons.events.models.EntityHitEvent
 import anlg.dyeaddons.events.models.MobKillEvent
+import anlg.dyeaddons.events.models.ServerTickEvent
+import anlg.dyeaddons.events.models.WorldChangedEvent
 import anlg.dyeaddons.features.dye.FakeDyeDrop
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.settings.categories.Dyes
@@ -16,10 +19,6 @@ import anlg.dyeaddons.utils.SkyblockUtils
 object CeladonTracker {
 
     private val dye = Dye.CELADON
-
-    private val BACTE_PATTERN = Regex("""BACTE DOWN!""")
-
-    private val LEECH_PATTERN = Regex("""LEECH SUPREME DOWN!""")
 
     private val BLOBBERCYST_PATTERN = Regex("""§aBlobbercyst §ekilled by (?:§.\[[^]]+]\s)?([A-Za-z0-9_]+)§e!""")
 
@@ -31,9 +30,24 @@ object CeladonTracker {
         LEECH_SWARM(dye.getDropRate("Leech Swarm")),
     }
 
+    private val celadonMobs = listOf(
+        "Bacte",
+        "Leech Supreme",
+        "Leech Alpha",
+        "Leech Swarm",
+    )
+
+    private val hitMobs: MutableMap<Int, Int> = mutableMapOf() // armorstand id to last time it was hit
+
+    private var tickCounter = 0
+    private const val TICK_WINDOW = 5
+
     fun init() {
         EventBus.subscribe(ChatEvent::class, ::onChat)
         EventBus.subscribe(MobKillEvent::class, ::onMobKill)
+        EventBus.subscribe(EntityHitEvent::class, ::onEntityHit)
+        EventBus.subscribe(ServerTickEvent::class, ::onServerTick)
+        EventBus.subscribe(WorldChangedEvent::class, ::onWorldChange)
     }
 
     private fun onChat(event: ChatEvent) {
@@ -41,21 +55,11 @@ object CeladonTracker {
             !SkyblockUtils.isInSkyblock() ||
             SkyblockUtils.getWorldName() != "The Rift") return
 
-        if (BACTE_PATTERN.matches(event.unformattedText.trim())) {
-            updateDyeStats(CeladonMob.BACTE)
-            updateDyeProgress(CeladonMob.BACTE)
-        }
-
-        if (LEECH_PATTERN.matches(event.unformattedText.trim())) {
-            updateDyeStats(CeladonMob.LEECH_SUPREME)
-            updateDyeProgress(CeladonMob.LEECH_SUPREME)
-        }
-
         val blobbercystMatch = BLOBBERCYST_PATTERN.find(event.formattedText)?.groupValues?.get(1)
 
-        if (blobbercystMatch == mc.player?.name?.string) {
-            updateDyeStats(CeladonMob.BLOBBERCYST)
-            updateDyeProgress(CeladonMob.BLOBBERCYST)
+        if (blobbercystMatch == mc.player?.name?.string) { // Blobbercyst lootshare unsupported
+            updateDyeStats(CeladonMob.BLOBBERCYST, false)
+            updateDyeProgress(CeladonMob.BLOBBERCYST, false)
         }
     }
 
@@ -64,37 +68,69 @@ object CeladonTracker {
             !SkyblockUtils.isInSkyblock() ||
             SkyblockUtils.getWorldName() != "The Rift") return
 
-        when (event.mobName) {
+        val lootshare = hitMobs[event.armorStand?.id]?.let { it < tickCounter - TICK_WINDOW } ?: true
+
+        val mobType = when (event.mobName) {
             "Leech Alpha" -> {
-                updateDyeStats(CeladonMob.LEECH_ALPHA)
-                updateDyeProgress(CeladonMob.LEECH_ALPHA)
+                CeladonMob.LEECH_ALPHA
             }
             "Leech Swarm" -> {
-                updateDyeStats(CeladonMob.LEECH_SWARM)
-                updateDyeProgress(CeladonMob.LEECH_SWARM)
+                CeladonMob.LEECH_SWARM
             }
+            "Leech Supreme" -> {
+                CeladonMob.LEECH_SUPREME
+            }
+            "Bacte" -> {
+                CeladonMob.BACTE
+            }
+            else -> return
         }
+        //DyeAddons.debug("Detected kill: $mobType, lootshare $lootshare, difference: ${tickCounter - (hitMobs[event.armorStand?.id] ?: 0)}")
 
+        updateDyeStats(mobType, lootshare)
+        updateDyeProgress(mobType, lootshare)
+        hitMobs.remove(event.armorStand?.id)
     }
 
-    private fun updateDyeStats(mobType : CeladonMob) {
-        val stats = ProfileStorage.lastPlayedProfile() ?: return
+    private fun onEntityHit(event: EntityHitEvent) {
+        if (!SkyblockUtils.hypixelMain ||
+            !SkyblockUtils.isInSkyblock() ||
+            SkyblockUtils.getWorldName() != "The Rift") return
 
-        DyeAddons.debug("Tracked $mobType kill", DebugCategories.DYE_PROGRESS_EVENT)
+        val nametag = event.world.getEntity(event.entity.id + 1)?.displayName?.string ?: return
+        if (celadonMobs.none { nametag.contains(it, ignoreCase = true)}) return
 
-        when (mobType) {
-            CeladonMob.BACTE -> stats.incrementStat(dye, "Bacte Kills")
-            CeladonMob.BLOBBERCYST -> stats.incrementStat(dye, "Blobbercyst Kills")
-            CeladonMob.LEECH_SUPREME -> stats.incrementStat(dye, "Leech Supreme Kills")
-            CeladonMob.LEECH_SWARM -> stats.incrementStat(dye, "Leech Swarm Kills")
-            CeladonMob.LEECH_ALPHA -> stats.incrementStat(dye, "Leech Alpha Kills")
-        }
+        hitMobs[event.entity.id + 1] = tickCounter + SkyblockUtils.averagePing.toInt() / 20 + 1
     }
 
-    private fun updateDyeProgress(mobType : CeladonMob) {
+    private fun onServerTick(@Suppress("UNUSED_PARAMETER") event: ServerTickEvent) {
+        tickCounter = event.tick
+    }
+
+    private fun onWorldChange(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
+        hitMobs.clear()
+    }
+
+    private fun updateDyeStats(mobType : CeladonMob, lootshare: Boolean) {
         val stats = ProfileStorage.lastPlayedProfile() ?: return
 
-        val dropRate = (1.0 / mobType.baseChance) * stats.getDyeMultiplier(dye)
+        DyeAddons.debug("Tracked $mobType kill, Lootshare: $lootshare", DebugCategories.DYE_PROGRESS_EVENT)
+
+        val stat = when (mobType) {
+            CeladonMob.BACTE -> "Bacte Kills"
+            CeladonMob.BLOBBERCYST -> "Blobbercyst Kills"
+            CeladonMob.LEECH_SUPREME -> "Leech Supreme Kills"
+            CeladonMob.LEECH_SWARM -> "Leech Swarm Kills"
+            CeladonMob.LEECH_ALPHA -> "Leech Alpha Kills"
+        }
+
+        stats.incrementStat(dye, "$stat${if (lootshare) " (Lootshare)" else ""}")
+    }
+
+    private fun updateDyeProgress(mobType : CeladonMob, lootshare: Boolean) {
+        val stats = ProfileStorage.lastPlayedProfile() ?: return
+
+        val dropRate = (1.0 / mobType.baseChance) * stats.getDyeMultiplier(dye) * if (lootshare) 0.2 else 1.0
 
         ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.progress += dropRate
 
@@ -106,7 +142,7 @@ object CeladonTracker {
             }
         } else {
             mobType.baseChance
-        }
+        } * if (lootshare) 5.0 else 1.0
         val fakeDropChance = 1.0 / fakeDropRate * stats.getDyeMultiplier(dye)
 
         FakeDyeDrop.rollFakeDyeDrop(

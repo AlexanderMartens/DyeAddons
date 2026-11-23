@@ -22,10 +22,15 @@ class CeladonStatistics(
     Component.literal("Celadon Dye"),
     listOf(
         StatisticField("Bacte Kills", Parsers.INT, true),
+        StatisticField("Bacte Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Blobbercyst Kills", Parsers.INT, true),
+        StatisticField("Blobbercyst Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Leech Supreme Kills", Parsers.INT, true),
+        StatisticField("Leech Supreme Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Leech Alpha Kills", Parsers.INT, true),
+        StatisticField("Leech Alpha Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Leech Swarm Kills", Parsers.INT, true),
+        StatisticField("Leech Swarm Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
         ),
     Dye.CELADON,
@@ -57,6 +62,11 @@ class CeladonStatistics(
         val supremeKills = context.getMultipliedInt("Leech Supreme Kills")
         val alphaKills = context.getMultipliedInt("Leech Alpha Kills")
         val swarmKills = context.getMultipliedInt("Leech Swarm Kills")
+        val bacteKillsLootshare = context.getMultipliedInt("Bacte Kills (Lootshare)")
+        val blobbercystKillsLootshare = context.getMultipliedInt("Blobbercyst Kills (Lootshare)")
+        val supremeKillsLootshare = context.getMultipliedInt("Leech Supreme Kills (Lootshare)")
+        val alphaKillsLootshare = context.getMultipliedInt("Leech Alpha Kills (Lootshare)")
+        val swarmKillsLootshare = context.getMultipliedInt("Leech Swarm Kills (Lootshare)")
         val magicFind = context.getFloat("Magic Find")
 
         val legacyProgress = legacyBacteKills / dye.getDropRate("Bacte (Legacy)") +
@@ -66,7 +76,12 @@ class CeladonStatistics(
                 supremeKills / dye.getDropRate("Leech Supreme") +
                 blobbercystKills / dye.getDropRate("Blobbercyst") +
                 alphaKills / dye.getDropRate("Leech Alpha") +
-                swarmKills / dye.getDropRate("Leech Swarm")) * (1.0 + magicFind / 100.0)
+                swarmKills / dye.getDropRate("Leech Swarm") +
+                bacteKillsLootshare / dye.getDropRate("Bacte") / 5.0 +
+                supremeKillsLootshare / dye.getDropRate("Leech Supreme") / 5.0 +
+                blobbercystKillsLootshare / dye.getDropRate("Blobbercyst") / 5.0 +
+                alphaKillsLootshare / dye.getDropRate("Leech Alpha") / 5.0 +
+                swarmKillsLootshare / dye.getDropRate("Leech Swarm") / 5.0) * (1.0 + magicFind / 100.0)
 
         return legacyProgress + currentProgress
     }

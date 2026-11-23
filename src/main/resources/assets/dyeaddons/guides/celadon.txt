@@ -1,6 +1,6 @@
 Author: FemboyHalo and Anlg
 How to obtain:
-Celadon dye rolls from defeating Bacte or Leech Supreme or killing blobbercysts, leech alphas, and leech swarms. Everyone inside the Bacte/Leech Supreme arena rolls for dye, normal lootshare mechanics work for blobbercysts, leech alphas, and leech swarms.
+Celadon dye rolls from defeating Bacte or Leech Supreme or killing blobbercysts, leech alphas, and leech swarms. Only last hit rolls full odds, everyone else rolls lootshare. This includes bosses and normal mobs.
 Celadon dye has a base 1/10,000 chance from a Blobbercyst, 1/1,000 chance from Bacte, 1/2,500 chance from Leech Supreme, 1/5,000 chance from Leech Alpha, and 1/25,000 chance from Leech Swarm.
 Magic find does work for celadon dye for all mobs/bosses.
 
@@ -17,6 +17,6 @@ If you plan to grind in a party, only invite & warp when someone finds a Bacte l
 Method 2: Leech Supreme
 You shouldn't lobby hop to find a late Leech Supreme because it takes a little while to get to the Leech Supreme arena; you should only lobby hop if you know that leech supreme just died in your lobby. You should swap lobbies after every Leech Supreme because it has a 40-second cooldown before respawning.
 
-Try to get the last hit or at the very least lootshare for leech swarm/alphas. More leech swarms and alphas spawn per player in the arena, so there isn't really a downside to do it solo or with a party.
+Try to get the last hit or at the very least lootshare for leech swarm/alphas. More leech swarms and alphas spawn per player in the arena, so there isn't much of a downside if there are other players, but it can be annoying to compete for last hit.
 
 For Bacte and Leech Supreme Fragments, you have 3 options: either store them in your stash, get rid of them, or grind Cruxes to craft them into Bloodbages, which I do not recommend. If you plan to store them in your stash, you need to open the Crafting UI, fill it with fragments, then fill the remainder of your inventory with other items. Upon closing the Crafting UI, the fragments should have been sent to the stash.
