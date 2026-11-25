@@ -48,6 +48,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_2_0)
     }
 
+    var customLootshareDyeMessage by strings("&d&lSUPER WOW! {player} &6lootshared {an} {dye} Dye&6!") {
+        this.name = Translated("Custom Lootshare Dye Message")
+        this.description = Translated("Use {player} for the player name (including rank), {dye} for the dye name, {dropped} for how many dropped, {progress} for total dye progress %, {since} for progress % since last dye drop, and {an} for proper a/an for the dye. Keeps player and dye colors.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
     init {
         separator {
             this.title = "Dye Jump Scare"
