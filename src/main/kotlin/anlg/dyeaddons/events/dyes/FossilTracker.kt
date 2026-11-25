@@ -45,8 +45,9 @@ object FossilTracker {
         // TODO: Get stats + charges from chisel
         val prehistorian = stats["Prehistorian Perk Level"]?.asInt() ?: 0
         val citrine = stats["At least one citrine in chisel"]?.asBool() ?: false
+        val onyx = stats["Number of onyx in chisel"]?.asInt() ?: 0
 
-        val rollsPerScrap = 11.5
+        val rollsPerScrap = 11.5 + onyx
         val slotsInExcavator = 54.0
         val clicksPerExcavation = 24.0
 

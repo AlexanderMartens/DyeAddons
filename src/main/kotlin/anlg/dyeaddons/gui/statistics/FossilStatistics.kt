@@ -23,7 +23,9 @@ class FossilStatistics(
     listOf(
         StatisticField("Suspicious Scrap Excavated", Parsers.INT, true),
         StatisticField("Prehistorian Perk Level", Parsers.INT),
-        StatisticField("At least one citrine in chisel", Parsers.BOOL),),
+        StatisticField("At least one citrine in chisel", Parsers.BOOL),
+        StatisticField("Number of onyx in chisel", Parsers.INT),
+        ),
     Dye.FOSSIL,
     requiresApi = true
 ) {
@@ -42,11 +44,12 @@ class FossilStatistics(
         val legacyScraps = context.getMultipliedInt("Suspicious Scrap Excavated", legacy = true)
         val prehistorian = context.getInt("Prehistorian Perk Level")
         val citrine = context.getBoolean("At least one citrine in chisel")
+        val onyx = context.getInt("Number of onyx in chisel")
 
         val dyeRollsPerScrap = if (citrine) {
-            11.5
+            11.5 + onyx
         } else {
-            24.0 / 54.0 * 11.5
+            24.0 / 54.0 * (11.5 + onyx)
         }
 
         val currentProgress = scraps * dyeRollsPerScrap / dye.getDropRate("Excavator") * (1.0 + prehistorian / 100.0)
