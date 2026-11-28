@@ -3,7 +3,9 @@ package anlg.dyeaddons.events.commands
 /*import anlg.dyeaddons.events.EventBus
 import anlg.dyeaddons.events.models.ChatEvent
 import anlg.dyeaddons.events.models.ChatModifyEvent
-import anlg.dyeaddons.utils.ChatUtils.removeFormatting*/
+import anlg.dyeaddons.utils.ChatUtils.removeFormatting
+import anlg.dyeaddons.data.Sounds
+import anlg.dyeaddons.features.dye.DyeAnimation*/
 import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.config.ConfigManager
@@ -130,7 +132,17 @@ object DyesCommand {
                         )
                     )
                 )
-                /*
+                /* Commands for testing
+                .then(literal("testdyeanimation")
+                    .then(ClientCommands.argument("dye", StringArgumentType.greedyString())
+                        .executes { context ->
+                            val dye = Dye.fromValue(StringArgumentType.getString(context, "dye")) ?: return@executes 1
+                            //SoundUtils.playCustomSound(Sounds.DYE_DROP)
+                            DyeAnimation.playDyeAnimation(dye)
+                            1
+                        }
+                    )
+                )
                 .then(literal("testchatmessage")
                     .then(ClientCommands.argument("message", StringArgumentType.greedyString())
                         .executes { context ->

@@ -6,6 +6,7 @@ import anlg.dyeaddons.events.*
 import anlg.dyeaddons.events.commands.DyesCommand
 import anlg.dyeaddons.events.dyes.*
 import anlg.dyeaddons.features.dye.CustomDyeMessage
+import anlg.dyeaddons.features.dye.DyeAnimation
 import anlg.dyeaddons.features.dye.DyeMenuHighlight
 import anlg.dyeaddons.features.dye.DyeRotationStats
 import anlg.dyeaddons.features.dye.DynamicStats
@@ -24,8 +25,10 @@ import anlg.dyeaddons.utils.KeyBindUtils
 import anlg.dyeaddons.utils.PlayerRankUtils
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.SoundUtils
+import anlg.dyeaddons.utils.render.ItemStackRenderer
 import com.teamresourceful.resourcefulconfig.api.loader.Configurator
 import net.fabricmc.api.ClientModInitializer
+import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.fabricmc.loader.api.FabricLoader
@@ -152,6 +155,14 @@ class DyeAddons : ClientModInitializer {
 			Overlay
 		)
 		Overlay.refreshOverlays()
+		HudElementRegistry.attachElementBefore(
+			VanillaHudElements.CHAT,
+			Identifier.fromNamespaceAndPath(MOD_ID, "dye_animation"),
+			DyeAnimation
+		)
+		PictureInPictureRendererRegistry.register {
+			ItemStackRenderer()
+		}
 
 		logger.info("$MOD_NAME initialized!")
 	}

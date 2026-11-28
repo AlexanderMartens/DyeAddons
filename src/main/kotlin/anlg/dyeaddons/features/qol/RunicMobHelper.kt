@@ -5,11 +5,7 @@ import anlg.dyeaddons.events.models.SubmitEntityNameTag
 import anlg.dyeaddons.settings.categories.QOL
 import anlg.dyeaddons.utils.ChatUtils.getFormattedString
 import anlg.dyeaddons.utils.SkyblockUtils
-//? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes
-//?} else {
-/*import net.minecraft.world.entity.EntityType
-*///?}
 
 object RunicMobHelper {
 
@@ -25,11 +21,7 @@ object RunicMobHelper {
 
         val state = event.state
 
-        //? if >=26.2 {
         if (state.entityType != EntityTypes.ARMOR_STAND) return
-        //?} else {
-        /*if (state.entityType != EntityType.ARMOR_STAND) return
-        *///?}
 
         val vec3 = state.nameTagAttachment ?: return
         val nameTag = state.nameTag ?: return
@@ -53,9 +45,6 @@ object RunicMobHelper {
             nameTag,
             !state.isDiscrete,
             state.lightCoords,
-            //? if <26.2 {
-            /*state.distanceToCameraSq,
-            *///?}
             event.camera
         )
 

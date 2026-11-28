@@ -56,6 +56,18 @@ object Dyes : CategoryKt("Dyes") {
 
     init {
         separator {
+            this.title = "Dye Animation"
+        }
+    }
+
+    var dyeAnimationToggle by boolean(false) {
+        this.name = Translated("Toggle Dye Animation")
+        this.description = Translated("Plays a custom dye animation when you get a dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
+    init {
+        separator {
             this.title = "Dye Jump Scare"
             this.description = "Randomly shows a fake dye message and plays the dye drop sound when you roll for a dye."
         }
@@ -65,6 +77,12 @@ object Dyes : CategoryKt("Dyes") {
         this.name = Translated("Dye Jump Scare")
         this.description = Translated("The relative rate of getting a dye jump scare. 10 = 10x more likely, 0.1 = 10x less likely than a real dye. Set to 0 to disable.")
         this.searchTerms = listOf(ModVersion.VERSION_0_3_0)
+    }
+
+    var fakeDyeAnimationToggle by boolean(false) {
+        this.name = Translated("Toggle Dye Animation on Jump Scares")
+        this.description = Translated("Plays the dye animation when you get a dye jump scare.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
     var addLegacyFakeDyes by boolean(false) {

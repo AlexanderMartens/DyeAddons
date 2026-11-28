@@ -5,6 +5,7 @@ import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.utils.extensions.chatComponent
 import com.mojang.blaze3d.platform.ClipboardManager
+import com.mojang.blaze3d.platform.Window
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.network.chat.Component
@@ -123,7 +124,11 @@ object ChatUtils {
      * Copies the string to the clipboard
      */
     fun copyToClipboard(message: String) {
+        //? if >=26.3 {
         ClipboardManager().clipboard = message.removeFormatting()
+        //?} else {
+        /*ClipboardManager().setClipboard(mc.window, message.removeFormatting())
+        *///?}
     }
 
 }

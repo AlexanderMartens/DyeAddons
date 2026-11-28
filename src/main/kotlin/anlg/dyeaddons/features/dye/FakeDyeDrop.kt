@@ -162,5 +162,6 @@ object FakeDyeDrop {
         ChatUtils.addLocalChatMessage("${ColorCodes.GRAY}$flavorText $oddsText ${ColorCodes.GRAY}chance! $magicFindText")
         ChatUtils.addLocalChatMessage("${ColorCodes.YELLOW}This is a dye jump scare from DyeAddons! You can disable this feature in /dyeaddons config.")
         SoundUtils.playCustomSound(Sounds.DYE_DROP)
+        if (Dyes.fakeDyeAnimationToggle) DyeAnimation.playDyeAnimation(dye)
     }
 }
