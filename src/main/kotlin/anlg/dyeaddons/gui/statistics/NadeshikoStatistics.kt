@@ -24,7 +24,9 @@ class NadeshikoStatistics(
     listOf(
         StatisticField("Supreme Superpairs Experiments", Parsers.INT, true),
         StatisticField("Transcendent Superpairs Experiments", Parsers.INT, true),
-        StatisticField("Metaphysical Superpairs Experiments", Parsers.INT, true)),
+        StatisticField("Metaphysical Superpairs Experiments", Parsers.INT, true),
+        StatisticField("Metered Dyes", Parsers.INT),
+        ),
     Dye.NADESHIKO,
     requiresApi = true
 ) {
@@ -50,6 +52,7 @@ class NadeshikoStatistics(
         val legacyT1Experiment = context.getMultipliedInt("Supreme Superpairs Experiments", legacy = true)
         val legacyT2Experiment = context.getMultipliedInt("Transcendent Superpairs Experiments", legacy = true)
         val legacyT3Experiment = context.getMultipliedInt("Metaphysical Superpairs Experiments", legacy = true)
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val currentProgress = t1Experiment / dye.getDropRate("Supreme") +
                 t2Experiment / dye.getDropRate("Transcendent") +
@@ -58,6 +61,6 @@ class NadeshikoStatistics(
                 legacyT2Experiment / dye.getDropRate("Transcendent (Legacy)") +
                 legacyT3Experiment / dye.getDropRate("Metaphysical (Legacy)")
 
-        return currentProgress + legacyProgress
+        return currentProgress + legacyProgress + meteredDyes
     }
 }

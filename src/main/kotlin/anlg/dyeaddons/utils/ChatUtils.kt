@@ -2,8 +2,13 @@ package anlg.dyeaddons.utils
 
 import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.data.ColorCodes.*
+import anlg.dyeaddons.events.EventBus
+import anlg.dyeaddons.events.models.ClientTickEvent
+import anlg.dyeaddons.events.models.WorldChangedEvent
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.utils.extensions.chatComponent
+import com.mojang.blaze3d.platform.ClipboardManager
+import com.mojang.blaze3d.platform.Window
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.network.chat.Component
@@ -15,6 +20,36 @@ object ChatUtils {
 
     val MOD_PREFIX = "${GRAY}[${RED}DyeAddons${GRAY}]"
     val DEBUG_PREFIX = "${GRAY}[${RED}DyeAddons Debug${GRAY}]"
+
+    private val partyMessageQueue = ArrayDeque<String>()
+    private var lastSendTime: Long? = null
+    private const val MESSAGE_COOLDOWN_MS = 250L
+
+    fun init() {
+        EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
+        EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
+    }
+
+    private fun onClientTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent) {
+        processQueue()
+    }
+
+    private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
+        partyMessageQueue.clear()
+    }
+
+    private fun processQueue() {
+        if (!SkyblockUtils.onHypixel) return
+
+        val next = partyMessageQueue.firstOrNull() ?: return
+        val now = System.currentTimeMillis()
+
+        if (lastSendTime == null || now - (lastSendTime ?: 0L) >= MESSAGE_COOLDOWN_MS) {
+            partyMessageQueue.removeFirst()
+            lastSendTime = now
+            sendPartyMessageImmediate(next)
+        }
+    }
 
     /**
      * Sends a message to the client that only the client can see
@@ -116,6 +151,30 @@ object ChatUtils {
         val characterCount = if (characterWidth > 0) (chatWidth / characterWidth).coerceAtLeast(1).coerceAtMost(200) else 50
 
         return character.repeat(characterCount)
+    }
+
+    /**
+     * Sends a chat message in the party channel. Messages are sent with 250 ms cooldown.
+     */
+    fun sendPartyMessage(message: String) {
+        if (!SkyblockUtils.onHypixel || message.isEmpty()) return
+        lastSendTime = System.currentTimeMillis()
+        partyMessageQueue.add(message.removeFormatting())
+    }
+
+    private fun sendPartyMessageImmediate(message: String) {
+        mc.player?.connection?.sendCommand("pchat $message")
+    }
+
+    /**
+     * Copies the string to the clipboard
+     */
+    fun copyToClipboard(message: String) {
+        //? if >=26.3 {
+        ClipboardManager().clipboard = message.removeFormatting()
+        //?} else {
+        /*ClipboardManager().setClipboard(mc.window, message.removeFormatting())
+        *///?}
     }
 
 }

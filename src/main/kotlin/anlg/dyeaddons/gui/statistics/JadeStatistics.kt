@@ -32,7 +32,9 @@ class JadeStatistics(
         StatisticField("Miner's Blessing HOTM Perk", Parsers.BOOL),
         StatisticField("Bigger Box Level", Parsers.INT),
         StatisticField("Echo of Box Level", Parsers.INT),
-        StatisticField("Echo of Echo Level", Parsers.INT)),
+        StatisticField("Echo of Echo Level", Parsers.INT),
+        StatisticField("Metered Dyes", Parsers.INT),
+        ),
     Dye.JADE,
     requiresApi = true
 ) {
@@ -67,6 +69,7 @@ class JadeStatistics(
         val biggerBox = context.getInt("Bigger Box Level")
         val echoBox = context.getInt("Echo of Box Level")
         val echoEcho = context.getInt("Echo of Echo Level")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         var extraItems = 0.0
         extraItems += molePet / 100.0
@@ -77,6 +80,6 @@ class JadeStatistics(
         val currentProgress = nucleusRuns * (17.0 + extraItems) / dye.getDropRate("Nucleus")
         val legacyProgress = legacyNucleusRuns * (17.0 + extraItems) / dye.getDropRate("Nucleus (Legacy)")
 
-        return currentProgress + legacyProgress
+        return currentProgress + legacyProgress + meteredDyes
     }
 }

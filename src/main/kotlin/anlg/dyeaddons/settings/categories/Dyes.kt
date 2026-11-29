@@ -24,6 +24,18 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_4_0)
     }
 
+    var copyDyeToClipboard by boolean(false) {
+        this.name = Translated("Copy dye drops to clipboard")
+        this.description = Translated("Copies the WOW! or SUPER WOW! dye message to clipboard when you drop a dye. If you have a custom dye drop message, copies that instead.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
+    var partyCommandToggle by boolean(false) {
+        this.name = Translated("Party Commands")
+        this.description = Translated("Enables party commands. Use !progress {dye} to get your total progress on a dye and how many you dropped, !dropped {dye} to get how many dyes you dropped, !since {dye} to get the progress since your last dye drop of that dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
     init {
         separator {
             this.title = "Custom Dye Message"
@@ -42,6 +54,24 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_2_0)
     }
 
+    var customLootshareDyeMessage by strings("&d&lSUPER WOW! {player} &6lootshared {an} {dye} Dye&6!") {
+        this.name = Translated("Custom Lootshare Dye Message")
+        this.description = Translated("Use {player} for the player name (including rank), {dye} for the dye name, {dropped} for how many dropped, {progress} for total dye progress %, {since} for progress % since last dye drop, and {an} for proper a/an for the dye. Keeps player and dye colors.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
+    init {
+        separator {
+            this.title = "Dye Animation"
+        }
+    }
+
+    var dyeAnimationToggle by boolean(false) {
+        this.name = Translated("Toggle Dye Animation")
+        this.description = Translated("Plays a custom dye animation when you get a dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
     init {
         separator {
             this.title = "Dye Jump Scare"
@@ -53,6 +83,12 @@ object Dyes : CategoryKt("Dyes") {
         this.name = Translated("Dye Jump Scare")
         this.description = Translated("The relative rate of getting a dye jump scare. 10 = 10x more likely, 0.1 = 10x less likely than a real dye. Set to 0 to disable.")
         this.searchTerms = listOf(ModVersion.VERSION_0_3_0)
+    }
+
+    var fakeDyeAnimationToggle by boolean(false) {
+        this.name = Translated("Toggle Dye Animation on Jump Scares")
+        this.description = Translated("Plays the dye animation when you get a dye jump scare.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
     var addLegacyFakeDyes by boolean(false) {

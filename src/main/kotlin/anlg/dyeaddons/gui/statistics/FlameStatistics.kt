@@ -27,6 +27,7 @@ class FlameStatistics(
         StatisticField("T3 Inferno Demonlord Kills", Parsers.INT, true),
         StatisticField("T4 Inferno Demonlord Kills", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Metered Dyes", Parsers.INT),
     ),
     Dye.FLAME,
     requiresApi = true
@@ -53,6 +54,7 @@ class FlameStatistics(
         val t3Kills = context.getMultipliedInt("T3 Inferno Demonlord Kills")
         val t4Kills = context.getMultipliedInt("T4 Inferno Demonlord Kills")
         val magicFind = context.getFloat("Magic Find")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val legacyT1Kills = context.getMultipliedInt("T1 Inferno Demonlord Kills", legacy = true)
         val legacyT2Kills = context.getMultipliedInt("T2 Inferno Demonlord Kills", legacy = true)
@@ -69,6 +71,6 @@ class FlameStatistics(
                 t3Kills / dye.getDropRate("T3") +
                 t4Kills / dye.getDropRate("T4")) * (1.0 + magicFind / 100.0)
 
-        return legacyProgress + currentProgress
+        return legacyProgress + currentProgress + meteredDyes
     }
 }

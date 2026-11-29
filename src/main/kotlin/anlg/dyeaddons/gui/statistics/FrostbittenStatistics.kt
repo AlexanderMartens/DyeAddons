@@ -26,7 +26,9 @@ class FrostbittenStatistics(
         StatisticField("Umber/Tungsten Corpses Looted", Parsers.INT, true),
         StatisticField("Vanguard Corpses Looted", Parsers.INT, true),
         StatisticField("Gifts from the Departed Perk", Parsers.INT),
-        StatisticField("Frozen Corpse Milestone", Parsers.INT)),
+        StatisticField("Frozen Corpse Milestone", Parsers.INT),
+        StatisticField("Metered Dyes", Parsers.INT),
+        ),
     Dye.FROSTBITTEN,
     requiresApi = true
 ) {
@@ -52,6 +54,7 @@ class FrostbittenStatistics(
         val vanguard = context.getMultipliedInt("Vanguard Corpses Looted")
         val hotmPerk = context.getInt("Gifts from the Departed Perk")
         val milestone = context.getInt("Frozen Corpse Milestone")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         var extraItems = 0.0
         extraItems += hotmPerk / 500.0
@@ -64,6 +67,6 @@ class FrostbittenStatistics(
                 umberTungsten * (5.5 + extraItems) / dye.getDropRate("Umber/Tungsten") +
                 vanguard * (6.5 + extraItems) / dye.getDropRate("Vanguard"))
 
-        return currentProgress + legacyProgress
+        return currentProgress + legacyProgress + meteredDyes
     }
 }

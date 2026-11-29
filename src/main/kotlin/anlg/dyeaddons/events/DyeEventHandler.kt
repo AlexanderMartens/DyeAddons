@@ -6,6 +6,7 @@ import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.events.models.ChatEvent
 import anlg.dyeaddons.events.models.InventoryOpenEvent
+import anlg.dyeaddons.features.dye.DyeAnimation
 import anlg.dyeaddons.features.dye.MedalIntegration
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.settings.categories.Dyes
@@ -81,12 +82,19 @@ object DyeEventHandler {
 
         val dye = Dye.fromValue(dyeName) ?: return
 
+        if (Dyes.copyDyeToClipboard && !Dyes.customDyeMessageToggle) {
+            ChatUtils.copyToClipboard(event.unformattedText)
+            ChatUtils.addLocalChatMessage("Copied dye message to clipboard!", true)
+        }
+
         RngMeter.guaranteedDye(dye) // Always increment progress by 100% regardless if it gets deleted
 
         if (cloverModifier == 0) {
             cloverModifier = 1
             return // Dye deleted, skip everything
         }
+
+        if (Dyes.dyeAnimationToggle) DyeAnimation.playDyeAnimation(dye)
 
         ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.let {
             // Increment Dropped

@@ -28,6 +28,7 @@ class BrickRedStatistics(
         StatisticField("T4 Tarantula Broodfather Kills", Parsers.INT, true),
         StatisticField("T5 Tarantula Broodfather Kills", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Metered Dyes", Parsers.INT),
         ),
     Dye.BRICK_RED,
     requiresApi = true
@@ -57,6 +58,7 @@ class BrickRedStatistics(
         val t4Kills = context.getMultipliedInt("T4 Tarantula Broodfather Kills")
         val t5Kills = context.getMultipliedInt("T5 Tarantula Broodfather Kills")
         val magicFind = context.getFloat("Magic Find")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val legacyT1Kills = context.getMultipliedInt("T1 Tarantula Broodfather Kills", legacy = true)
         val legacyT2Kills = context.getMultipliedInt("T2 Tarantula Broodfather Kills", legacy = true)
@@ -76,6 +78,6 @@ class BrickRedStatistics(
                 t4Kills / dye.getDropRate("T4") +
                 t5Kills / dye.getDropRate("T5")) * (1.0 + magicFind / 100.0)
 
-        return legacyProgress + currentProgress
+        return legacyProgress + currentProgress + meteredDyes
     }
 }

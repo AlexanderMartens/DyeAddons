@@ -21,9 +21,6 @@ You can do /dyeaddons to see your dye collection.
 
 ## Dependencies
 
-### 26.1.2
-Required Minecraft version is **26.1.2** (Fabric loader 0.19.2+). Required Java version is 25+.
-
 ### 26.2
 Required Minecraft version is **26.2** (Fabric loader 0.19.3+). Required Java version is 25+.
 

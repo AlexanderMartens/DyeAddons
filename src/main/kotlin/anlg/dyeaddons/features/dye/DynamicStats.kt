@@ -9,6 +9,8 @@ object DynamicStats {
 
     var dynamicMagicFind: Float? = null
         private set
+    var dynamicSlayerMagicFind: Float? = null
+        private set
     var dynamicCropOverbloom: Float? = null
         private set
     var dynamicPestOverbloom: Float? = null
@@ -16,6 +18,8 @@ object DynamicStats {
 
     private val MAGIC_FIND_PATTERN = Regex("""\(\+([\d.]+). Magic Find\)$""")
     private val OVERBLOOM_PATTERN = Regex("""(RARE CROP!|RARE DROP!) [A-z0-9()\[\] ]+ \(\+([\d.]+).\)""")
+
+    private val slayerDropMessages = listOf("VERY RARE DROP!", "CRAZY RARE DROP!", "INSANE DROP!")
 
     fun init() {
         EventBus.subscribe(ChatEvent::class, ::onChat)
@@ -38,11 +42,13 @@ object DynamicStats {
             return
         }
 
-        if (!event.unformattedText.startsWith("RARE DROP!")) return
         val match = MAGIC_FIND_PATTERN.find(event.unformattedText.trim()) ?: return
         val magicFind = match.groupValues[1].toFloatOrNull() ?: return
-
-        dynamicMagicFind = magicFind
+        if (event.unformattedText.startsWith("RARE DROP!")) {
+            dynamicMagicFind = magicFind
+        } else if (slayerDropMessages.any { event.unformattedText.startsWith(it)}) {
+            dynamicSlayerMagicFind = magicFind
+        }
     }
 
     private fun onWorldChange(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {

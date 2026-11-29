@@ -23,7 +23,9 @@ class NecronStatistics(
     Component.literal("Necron Dye"),
     listOf(
         StatisticField("Master Mode Floor 7 Completions", Parsers.INT, true),
-        StatisticField("Kismet Feathers used on Bedrock Chests", Parsers.INT, true)),
+        StatisticField("Kismet Feathers used on Bedrock Chests", Parsers.INT, true),
+        StatisticField("Metered Dyes", Parsers.INT),
+        ),
     Dye.NECRON,
     requiresApi = true
 ) {
@@ -40,8 +42,9 @@ class NecronStatistics(
 
         val runs = context.getMultipliedInt("Master Mode Floor 7 Completions")
         val kismets = context.getMultipliedInt("Kismet Feathers used on Bedrock Chests")
+        val meteredDyes = context.getInt("Metered Dyes")
 
         val result = (runs + kismets) / dye.getDropRate("M7")
-        return result
+        return result + meteredDyes
     }
 }
