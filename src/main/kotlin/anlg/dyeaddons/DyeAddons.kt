@@ -11,6 +11,7 @@ import anlg.dyeaddons.features.dye.DyeMenuHighlight
 import anlg.dyeaddons.features.dye.DyeRotationStats
 import anlg.dyeaddons.features.dye.DynamicStats
 import anlg.dyeaddons.features.dye.FakeDyeDrop
+import anlg.dyeaddons.features.dye.DyePartyCommands
 import anlg.dyeaddons.features.qol.HellwispTimer
 import anlg.dyeaddons.features.qol.OfflineVisitorTimer
 import anlg.dyeaddons.features.qol.PuddleJumperTimer
@@ -84,6 +85,7 @@ class DyeAddons : ClientModInitializer {
 		KeyBindUtils.init()
 		PlayerRankUtils.init()
 		SoundUtils.init()
+		ChatUtils.init()
 
 		// Event Handlers
 		DyeEventHandler.init()
@@ -94,6 +96,7 @@ class DyeAddons : ClientModInitializer {
 		KillEventHandler.init()
 		RngMeterHandler.init()
 		KismetHandler.init()
+		PartyCommandHandler.init()
 
 		// Dye Trackers
 		AquamarineTracker.init()
@@ -147,6 +150,7 @@ class DyeAddons : ClientModInitializer {
 		HellwispTimer.init()
 		DynamicStats.init()
 		DyeMenuHighlight.init()
+		DyePartyCommands.init()
 
 		// Rendering
 		HudElementRegistry.attachElementBefore(

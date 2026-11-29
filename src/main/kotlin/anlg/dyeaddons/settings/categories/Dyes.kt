@@ -30,6 +30,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
+    var partyCommandToggle by boolean(false) {
+        this.name = Translated("Party Commands")
+        this.description = Translated("Enables party commands. Use !progress {dye} to get your total progress on a dye and how many you dropped, !dropped {dye} to get how many dyes you dropped, !since {dye} to get the progress since your last dye drop of that dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
     init {
         separator {
             this.title = "Custom Dye Message"
