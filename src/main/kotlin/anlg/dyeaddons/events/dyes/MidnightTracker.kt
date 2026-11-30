@@ -59,7 +59,10 @@ object MidnightTracker {
         HORSEMAN(dye.getDropRate("Horseman"))
     }
 
-    private val HORSEMAN_KILL_PATTERN = Regex("""Your Damage: ([\d,]+) \(Position #\d+\)""")
+    private val HORSEMAN_KILL_PATTERN = Regex("""Your Damage: ([\d,]+) \(Position #(\d+)\)""")
+    private val FINAL_BLOW_PATTERN = Regex("""(?:\[[^]]+]\s)?([A-Za-z0-9_]+) dealt the final blow\.""")
+
+    private var horsemanLastHit = false
 
     fun init() {
         EventBus.subscribe(MobKillEvent::class, ::onMobKillEvent)
@@ -94,14 +97,22 @@ object MidnightTracker {
             !SkyblockUtils.isInSkyblock() ||
             SkyblockUtils.getWorldName() != "Hub") return
 
-        val damage = HORSEMAN_KILL_PATTERN.matchEntire(event.unformattedText.trim())
-            ?.groupValues?.get(1)?.replace(",","")?.toIntOrNull() ?: return
+        FINAL_BLOW_PATTERN.matchEntire(event.unformattedText.trim())?.let {
+            horsemanLastHit = it.groups[1]?.value == DyeAddons.mc.player?.name?.string
+            return
+        }
+
+        val damageMatch = HORSEMAN_KILL_PATTERN.matchEntire(event.unformattedText.trim()) ?: return
+        val damage = damageMatch.groupValues[1].replace(",","").toIntOrNull() ?: return
         if (damage == 0) return
+        val placement = damageMatch.groupValues[2].toIntOrNull() ?: return
+        if (!horsemanLastHit && placement > 6) return // Didn't roll the dye
 
-        DyeAddons.debug("Tracked Horseman Kill, Type: ${SpookyCreature.HORSEMAN}", DebugCategories.DYE_PROGRESS_EVENT)
+        DyeAddons.debug("Tracked Horseman Kill, Lootshare: ${!horsemanLastHit}, Type: ${SpookyCreature.HORSEMAN}", DebugCategories.DYE_PROGRESS_EVENT)
 
-        updateDyeStats(SpookyCreature.HORSEMAN, false)
-        updateDyeProgress(SpookyCreature.HORSEMAN, false)
+        updateDyeStats(SpookyCreature.HORSEMAN, !horsemanLastHit)
+        updateDyeProgress(SpookyCreature.HORSEMAN, !horsemanLastHit)
+        horsemanLastHit = false
     }
 
     private fun updateDyeStats(mobType: SpookyCreature, lootshare: Boolean) {
@@ -117,6 +128,10 @@ object MidnightTracker {
             SpookyCreature.SPOOKY -> "Spooky Mob Kills"
             SpookyCreature.BAT -> "Bat Pinata Kills"
             SpookyCreature.HORSEMAN -> "Headless Horseman Kills"
+        }
+        if (mobType == SpookyCreature.HORSEMAN && lootshare) {
+            stats.incrementStat(dye, "Headless Horseman (Lootshare)")
+            return
         }
 
         stats.incrementStat(dye, "$stat${if (lootshare) " (Lootshare)" else ""}")
