@@ -442,7 +442,7 @@ enum class Dye(
         ),
         ::NecronCalculator,
         ::NecronStatistics,
-        "Uses master mode floor 5 completions in Hypixel API",
+        "Uses master mode floor 7 completions in Hypixel API",
         ColorCodes.GOLD),
     NYANZA(
         0xE9FFDB,
