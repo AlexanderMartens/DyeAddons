@@ -73,6 +73,7 @@ object DyeAnimation : HudElement {
     )
 
     private var animationTimeline = -1f
+    private var lastFrameTimestamp = 0L // Time in nanoseconds
     private const val ANIMATION_LENGTH = 40f
 
     private var item: ItemStack? = null
@@ -109,6 +110,7 @@ object DyeAnimation : HudElement {
 
     private fun playAnimation(itemStack: ItemStack) {
         animationTimeline = 0f
+        lastFrameTimestamp = System.nanoTime()
         item = itemStack
     }
 
@@ -161,7 +163,9 @@ object DyeAnimation : HudElement {
             )
         )
 
-        animationTimeline += deltaTracker.realtimeDeltaTicks
+        // Using nanoTime instead of deltaTracker because it doesn't work with HUD caching mods
+        animationTimeline += ((System.nanoTime() - lastFrameTimestamp) / 1_000_000_000.0 * 20).toFloat()
+        lastFrameTimestamp = System.nanoTime()
         if (animationTimeline > ANIMATION_LENGTH) animationTimeline = -1f
     }
 }
