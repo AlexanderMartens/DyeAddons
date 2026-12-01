@@ -60,6 +60,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
+    var realDyeOddsMessageToggle by boolean(false) {
+        this.name = Translated("Show real dye odds")
+        this.description = Translated("Modifies the drop chance under the dye message to show what the real odds are including magic find/overbloom, meter, and other dye modifiers.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_3)
+    }
+
     init {
         separator {
             this.title = "Dye Animation"

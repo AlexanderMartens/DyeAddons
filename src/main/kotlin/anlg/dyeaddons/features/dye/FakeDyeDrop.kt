@@ -88,9 +88,13 @@ object FakeDyeDrop {
     fun rollFakeDyeDrop(dye: Dye, baseChance: Double, realChance: Double, magicFind: Float? = null, lootshare: Boolean = false) {
         if (Dyes.fakeDyeDropRate == 0.0) return
         //DyeAddons.debug("Rolled fake $dye Dye. Base chance: ${baseChance.toInt()}, Real Chance: 1/${(1.0 / realChance).toInt()}, Magic Find: $magicFind, Lootshare: $lootshare")
-        val displayedBaseChance = baseChance /
-                (ProfileStorage.lastPlayedProfile()?.getDyeMultiplier(dye, DyeMultiplier.VINCENT)?.toDouble() ?: 1.0) /
-                Dyes.fakeDyeDropRate
+        val displayedBaseChance = if (Dyes.realDyeOddsMessageToggle) {
+            1.0 / Dyes.fakeDyeDropRate / realChance
+        } else {
+            baseChance /
+                    (ProfileStorage.lastPlayedProfile()?.getDyeMultiplier(dye, DyeMultiplier.VINCENT)?.toDouble() ?: 1.0) /
+                    Dyes.fakeDyeDropRate
+        }
         if (Random.nextDouble() < realChance * Dyes.fakeDyeDropRate) {
             EventBus.runNextTick{ sendFakeDyeDrop(dye, displayedBaseChance, magicFind, lootshare) }
         }
@@ -148,9 +152,9 @@ object FakeDyeDrop {
 
         val magicFindText = if (magicFind != null) {
             if (dye in listOf(Dye.DUNG, Dye.WILD_STRAWBERRY)) {
-                "${ColorCodes.YELLOW}(+${"%.2f".format(magicFind).trimEnd('0').trimEnd('.')}☀)"
+                "${ColorCodes.YELLOW}(+${"%.2f".format(magicFind).trimEnd('0').trimEnd('.')}\uE02B)"
             } else {
-                "${ColorCodes.AQUA}(+${magicFind.toInt()}★ Magic Find)"
+                "${ColorCodes.AQUA}(+${magicFind.toInt()}\uE01A Magic Find)"
             }
         } else ""
 
