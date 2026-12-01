@@ -72,6 +72,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
+    var dyeAnimationShopToggle by boolean(false) {
+        this.name = Translated("Also play animation for shop dyes")
+        this.description = Translated("Plays the dye animation when you get a purchased dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_3)
+    }
+
     init {
         separator {
             this.title = "Dye Jump Scare"

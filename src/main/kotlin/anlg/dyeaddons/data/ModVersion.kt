@@ -1,6 +1,7 @@
 package anlg.dyeaddons.data
 
 object ModVersion {
+    const val VERSION_0_5_3 = "0.5.3"
     const val VERSION_0_5_2 = "0.5.2"
     const val VERSION_0_5_1 = "0.5.1"
     const val VERSION_0_5_0 = "0.5.0"

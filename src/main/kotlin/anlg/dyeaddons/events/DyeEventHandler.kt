@@ -94,7 +94,9 @@ object DyeEventHandler {
             return // Dye deleted, skip everything
         }
 
-        if (Dyes.dyeAnimationToggle) DyeAnimation.playDyeAnimation(dye)
+        if (Dyes.dyeAnimationToggle && (buyMatch == null || Dyes.dyeAnimationShopToggle)) {
+            DyeAnimation.playDyeAnimation(dye)
+        }
 
         ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.let {
             // Increment Dropped
