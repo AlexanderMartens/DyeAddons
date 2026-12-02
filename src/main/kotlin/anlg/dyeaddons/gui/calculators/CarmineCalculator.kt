@@ -37,9 +37,9 @@ class CarmineCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Common")),
+            listOf("None", "Hotspot", "Common", "Uncommon", "Rare", "Epic")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab")),
         "Hotspot" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Hotspot")),
@@ -82,6 +82,12 @@ class CarmineCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             else -> null
@@ -90,6 +96,9 @@ class CarmineCalculator(
             "None" -> null
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             else -> null
         }
         val pet = when (context.getString("Pet")) {

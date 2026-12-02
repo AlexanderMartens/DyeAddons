@@ -35,9 +35,9 @@ class IcebergCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Spooky", "Common")),
+            listOf("None", "Hotspot", "Spooky", "Common", "Uncommon", "Rare", "Epic")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab", "Bat", "Megalodon")),
         "Drake Piper Perk" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Drake Piper Perk")),
@@ -80,6 +80,12 @@ class IcebergCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             "Spooky" -> FishingBait.SPOOKY
@@ -92,6 +98,9 @@ class IcebergCalculator(
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Spooky" -> FishingRodHook.SPOOKY
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             else -> null
         }
         val pet = when (context.getString("Pet")) {

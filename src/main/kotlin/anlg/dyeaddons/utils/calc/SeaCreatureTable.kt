@@ -8,7 +8,8 @@ enum class SeaCreatureFluid {
 }
 
 enum class SeaCreatureArea {
-    NORMAL_WATER,
+    BASIC,
+    HUB,
     CRIMSON_ISLE,
     BAYOU,
     LOTUS_ATOLL,
@@ -43,6 +44,9 @@ enum class FishingRodHook {
     HOTSPOT,
     SPOOKY,
     COMMON,
+    UNCOMMON,
+    RARE,
+    EPIC,
     PUDDLE_JUMPER,
 }
 
@@ -53,6 +57,12 @@ enum class FishingBait {
     WORM,
     CARROT,
     SHARK,
+    COMMON,
+    UNCOMMON,
+    RARE,
+    EPIC,
+    LEGENDARY,
+    MYTHIC
 }
 
 enum class FishingPet {
@@ -68,16 +78,16 @@ enum class SeaCreature(val mobName: String,
                        val rarity: SeaCreatureRarity,
                        var weight: Float,
                        val numCreatures: Int = 1) {
-    SQUID("Squid", "A Squid appeared.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.COMMON, 1200F),
-    SEA_WALKER("Sea Walker", "You caught a Sea Walker.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.COMMON, 800F),
-    SEA_WITCH("Sea Witch", "It looks like you've disrupted the Sea Witch's brewing session. Watch out, she's furious!", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.UNCOMMON, 700F),
-    SEA_ARCHER("Sea Archer", "You reeled in a Sea Archer.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.UNCOMMON, 550F),
-    RIDER_OF_THE_DEEP("Rider of the Deep", "The Rider of the Deep has emerged.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.UNCOMMON, 400F),
-    CATFISH("Catfish", "Huh? A Catfish!", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.RARE, 250f),
-    SEA_LEECH("Sea Leech", "Gross! A Sea Leech!", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.RARE, 160f),
-    GUARDIAN_DEFENDER("Guardian Defender", "You've discovered a Guardian Defender of the sea.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.EPIC, 130f),
-    DEEP_SEA_PROTECTOR("Deep Sea Protector", "You have awoken the Deep Sea Protector, prepare for a battle!", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.EPIC, 88f),
-    WATER_HYDRA("Water Hydra", "The Water Hydra has come to test your strength.", SeaCreatureFluid.WATER, SeaCreatureArea.NORMAL_WATER, SeaCreatureRarity.LEGENDARY, 18f, 2),
+    SQUID("Squid", "A Squid appeared.", SeaCreatureFluid.WATER, SeaCreatureArea.BASIC, SeaCreatureRarity.COMMON, 1200F),
+    SEA_WITCH("Sea Witch", "It looks like you've disrupted the Sea Witch's brewing session. Watch out, she's furious!", SeaCreatureFluid.WATER, SeaCreatureArea.BASIC, SeaCreatureRarity.UNCOMMON, 700F),
+    RIDER_OF_THE_DEEP("Rider of the Deep", "The Rider of the Deep has emerged.", SeaCreatureFluid.WATER, SeaCreatureArea.BASIC, SeaCreatureRarity.UNCOMMON, 400F),
+    CATFISH("Catfish", "Huh? A Catfish!", SeaCreatureFluid.WATER, SeaCreatureArea.BASIC, SeaCreatureRarity.RARE, 250f),
+    SEA_WALKER("Sea Walker", "You caught a Sea Walker.", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.COMMON, 5000f),
+    SEA_ARCHER("Sea Archer", "You reeled in a Sea Archer.", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.UNCOMMON, 2875f),
+    SEA_LEECH("Sea Leech", "Gross! A Sea Leech!", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.RARE, 1500f),
+    OUTPOST_PROTECTOR("Outpost Protector", "You have awoken the Outpost Protector, prepare for a battle!", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.EPIC, 500f),
+    HUB_GUARDIAN("Hub Guardian", "You've discovered a Hub Guardian of the sea.", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.LEGENDARY, 100f),
+    WATER_HYDRA("Water Hydra", "The Water Hydra has come to test your strength.", SeaCreatureFluid.WATER, SeaCreatureArea.HUB, SeaCreatureRarity.MYTHIC, 25f, 2),
     FROG_MAN("Frog Man", "Is it a frog? Is it a man? Well, yes, sorta, IT'S FROG MAN!!!!!!", SeaCreatureFluid.WATER, SeaCreatureArea.HOTSPOT, SeaCreatureRarity.COMMON, 5000f),
     INKLING("Inkling", "You get an inkling that you've caught... an Inkling!", SeaCreatureFluid.WATER, SeaCreatureArea.HOTSPOT, SeaCreatureRarity.UNCOMMON, 2875f),
     SNAPPING_TURTLE("Snapping Turtle", "A Snapping Turtle is coming your way, and it's ANGRY!", SeaCreatureFluid.WATER, SeaCreatureArea.HOTSPOT, SeaCreatureRarity.RARE, 1500f),
@@ -176,8 +186,8 @@ class SeaCreatureTable (
     private val creatures = SeaCreature.entries
         .filter { it.fluid == fluid }
         .filter { when (it.area) {
-            SeaCreatureArea.NORMAL_WATER -> area in listOf(
-                SeaCreatureArea.NORMAL_WATER,
+            SeaCreatureArea.BASIC -> area in listOf(
+                SeaCreatureArea.BASIC,
                 SeaCreatureArea.OASIS,
                 SeaCreatureArea.ABANDONED_QUARRY,
                 SeaCreatureArea.GOBLIN_HOLDOUT,
@@ -232,12 +242,16 @@ class SeaCreatureTable (
         // Apply normal modifiers to this table's local weights
         creatures.forEach { creature ->
             weights[creature] = creature.weight *
-                    (if (creature.weight <= 400f && bait == FishingBait.WHALE) 1.25f else 1f) *
-                    (if (creature.rarity >= SeaCreatureRarity.LEGENDARY) (1f + tracking / 100f) else 1f) *
-                    (if (hook == FishingRodHook.COMMON && creature.rarity == SeaCreatureRarity.COMMON) 1.25f else 1f) *
+                    (if (creature.rarity < SeaCreatureRarity.LEGENDARY && bait?.name == creature.rarity.name) 1.25f else 1f) *
+                    (if (creature.rarity < SeaCreatureRarity.LEGENDARY && hook?.name == creature.rarity.name) 1.25f else 1f) *
                     (if (hook == FishingRodHook.PUDDLE_JUMPER && creature == SeaCreature.PUDDLE_JUMPER) 5f else 1f) *
                     (if (piperPerk && creature == SeaCreature.REINDRAKE) 1.1f else 1f) *
-                    (if (squidHat && creature in listOf(SeaCreature.SQUID, SeaCreature.INKLING)) 2f else 1f)
+                    (if (squidHat && creature in listOf(SeaCreature.SQUID, SeaCreature.INKLING)) 2f else 1f) *
+                    (if (creature.rarity >= SeaCreatureRarity.LEGENDARY) {
+                        (1f + (tracking + (if (bait == FishingBait.WHALE || bait?.name == creature.rarity.name) 25f else 0f)) / 100f)
+                    } else {
+                        1f
+                    })
         }
 
         // Scale event pools

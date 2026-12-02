@@ -37,9 +37,9 @@ class MidnightCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot", "Spooky", "Shark", "Worm", "Carrot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Spooky", "Common", "Puddle Jumper")),
+            listOf("None", "Hotspot", "Spooky", "Common", "Uncommon", "Rare", "Epic", "Puddle Jumper")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab", "Bat", "Megalodon")),
         "Hotspot" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Hotspot")),
@@ -119,12 +119,17 @@ class MidnightCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             "Spooky" -> FishingBait.SPOOKY
             "Shark" -> FishingBait.SHARK
             "Carrot" -> FishingBait.CARROT
-            "Worm" -> FishingBait.WORM
             else -> null
         }
         val hook = when (context.getString("Hook")) {
@@ -132,6 +137,9 @@ class MidnightCalculator(
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Spooky" -> FishingRodHook.SPOOKY
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             "Puddle Jumper" -> FishingRodHook.PUDDLE_JUMPER
             else -> null
         }
@@ -160,7 +168,7 @@ class MidnightCalculator(
         val result : Float
         if (fishing) {
             result = SeaCreatureTable(SeaCreatureFluid.WATER,
-                SeaCreatureArea.NORMAL_WATER,
+                SeaCreatureArea.BASIC,
                 events.toList(),
                 hook,
                 bait,

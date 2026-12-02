@@ -26,7 +26,7 @@ class AquamarineCalculator(
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
         "Island/Area" to DropDownCalcWidget(x, y, width, 25, Component.literal("Island/Area"),
-            listOf("Normal", "Bayou", "Jerry", "Lotus Atoll", "Moonglade Marsh", "Torrhus Canyon",
+            listOf("Hub", "Bayou", "Jerry", "Lotus Atoll", "Moonglade Marsh", "Torrhus Canyon",
             "Oasis", "Goblin Holdout", "Jungle", "Mithril Deposits", "Precursor Remnants", "Abandoned Quarry")),
         "Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Catches per hour"), Parsers.FLOAT),
         "Double Hook Chance" to EditTextCalcWidget(x, y, width, 25, Component.literal("Double Hook Chance"), Parsers.FLOAT),
@@ -38,9 +38,9 @@ class AquamarineCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot", "Spooky", "Shark", "Worm", "Carrot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot", "Spooky", "Shark", "Worm", "Carrot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Spooky", "Common", "Puddle Jumper")),
+            listOf("None", "Hotspot", "Spooky", "Common", "Uncommon", "Rare", "Epic", "Puddle Jumper")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab", "Bat", "Megalodon")),
         "Hotspot" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Hotspot")),
@@ -67,7 +67,7 @@ class AquamarineCalculator(
             else -> 1f
         }
         val area = when (context.getString("Island/Area")) {
-            "Normal" -> SeaCreatureArea.NORMAL_WATER
+            "Hub" -> SeaCreatureArea.HUB
             "Bayou" -> SeaCreatureArea.BAYOU
             "Jerry" -> SeaCreatureArea.JERRY
             "Lotus Atoll" -> SeaCreatureArea.LOTUS_ATOLL
@@ -79,7 +79,7 @@ class AquamarineCalculator(
             "Mithril Deposits" -> SeaCreatureArea.MITHRIL_DEPOSITS
             "Precursor Remnants" -> SeaCreatureArea.PRECURSOR_REMNANTS
             "Abandoned Quarry" -> SeaCreatureArea.ABANDONED_QUARRY
-            else -> SeaCreatureArea.NORMAL_WATER
+            else -> SeaCreatureArea.BASIC
         }
         val catchesPerHour = context.getFloat("Catches per hour")
         val doubleHookChance = context.getFloat("Double Hook Chance")
@@ -96,6 +96,12 @@ class AquamarineCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             "Spooky" -> FishingBait.SPOOKY
@@ -109,6 +115,9 @@ class AquamarineCalculator(
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Spooky" -> FishingRodHook.SPOOKY
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             "Puddle Jumper" -> FishingRodHook.PUDDLE_JUMPER
             else -> null
         }
