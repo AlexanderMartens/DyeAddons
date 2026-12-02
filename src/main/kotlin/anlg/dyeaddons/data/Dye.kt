@@ -154,6 +154,7 @@ enum class Dye(
             "T2" to 1_000_000,
             "T3" to 500_000,
             "T4" to 250_000,
+            "T5" to 100_000,
             "T1 (Legacy)" to 10_000_000,
             "T2 (Legacy)" to 2_500_000,
             "T3 (Legacy)" to 1_000_000,

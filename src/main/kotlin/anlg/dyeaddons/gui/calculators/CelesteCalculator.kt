@@ -24,7 +24,7 @@ class CelesteCalculator(
     Component.literal("Celeste Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
-        "Boss Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Boss Tier"), listOf("Tier 1", "Tier 2", "Tier 3", "Tier 4"), default = "Tier 4"),
+        "Boss Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Boss Tier"), listOf("Tier 1", "Tier 2", "Tier 3", "Tier 4", "Tier 5"), default = "Tier 5"),
         "Bosses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Bosses per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT),
         "Aatrox Slayer XP Buff" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Aatrox Slayer XP Buff")),
@@ -57,6 +57,7 @@ class CelesteCalculator(
             "Tier 2" -> Triple(7500f, 25f, Dye.CELESTE.getDropRate("T2").toFloat())
             "Tier 3" -> Triple(20000f, 100f, Dye.CELESTE.getDropRate("T3").toFloat())
             "Tier 4" -> Triple(50000f, 500f, Dye.CELESTE.getDropRate("T4").toFloat())
+            "Tier 5" -> Triple(100000f, 1500f, Dye.CELESTE.getDropRate("T5").toFloat())
             else -> Triple(0f, 0f, 0f)
         }
 
