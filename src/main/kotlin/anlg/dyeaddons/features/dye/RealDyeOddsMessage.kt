@@ -59,10 +59,11 @@ object RealDyeOddsMessage {
         if (dye !in listOf(Dye.SANGRIA, Dye.CELADON)) { // Rift dyes
             dyeMultipliers.add(DyeMultiplier.MIRACLE_CHANCE)
             dyeMultipliers.add(DyeMultiplier.BUCKET_OF_DYE)
+            dyeMultipliers.add(DyeMultiplier.FOUR_LEAF_CLOVER)
         }
 
         val newOdds = if (fullMeterDye) 1f else odds / stats.getDyeMultiplier(dye, *dyeMultipliers.toTypedArray()) /
-                (1f + (magicFind ?: 0f) / 100f)
+                (1f + (magicFind ?: 0f) / 100f) // Uses real magic find/overbloom instead of one found in stats
 
         val oddsText = "${ColorCodes.GREEN}1${ColorCodes.DARK_GRAY}/${ColorCodes.GREEN}" + when (newOdds) {
             in Double.MIN_VALUE..<1.0 -> {
