@@ -27,9 +27,9 @@ object DyeEventHandler {
 
     private val DYE_PURCHASE_PATTERN = Regex("""You (?:bought|claimed) (?<dye>[A-Za-z ]+ Dye)!""")
 
-    private val CLOVER_HELMET_PATTERN = Regex("""(?:JACKPOT!|WOMP WOMP!) Your Clover Helmet just (?<modifier>DELETED|DOUBLED) (?:a|an) (?<dye>[A-Za-z ]+ Dye)!""")
+    private val ARCHFIEND_HELMET_PATTERN = Regex("""(?:JACKPOT!|WOMP WOMP!) You just (?<modifier>DELETED|DOUBLED) (?:a|an) (?<dye>[A-Za-z ]+ Dye)!""")
 
-    private var cloverModifier = 1 // 1 for default, 0 if deleted next dye, 2 if doubled next dye
+    private var archfiendModifier = 1 // 1 for default, 0 if deleted next dye, 2 if doubled next dye
 
     fun init() {
         EventBus.subscribe(InventoryOpenEvent::class, ::onInventoryOpen)
@@ -52,13 +52,13 @@ object DyeEventHandler {
             !SkyblockUtils.isInSkyblock()) return
         val text = event.unformattedText.trim()
 
-        val cloverMatch = CLOVER_HELMET_PATTERN.matchEntire(text)
+        val archfiendMatch = ARCHFIEND_HELMET_PATTERN.matchEntire(text)
 
-        if (cloverMatch != null) {
-            val modifier = cloverMatch.groups["modifier"]?.value ?: return
-            Dye.fromValue(cloverMatch.groups["dye"]?.value ?: return) ?: return
+        if (archfiendMatch != null) {
+            val modifier = archfiendMatch.groups["modifier"]?.value ?: return
+            Dye.fromValue(archfiendMatch.groups["dye"]?.value ?: return) ?: return
 
-            cloverModifier = when (modifier) {
+            archfiendModifier = when (modifier) {
                 "DOUBLED" -> 2
                 "DELETED" -> 0
                 else -> 1
@@ -89,8 +89,8 @@ object DyeEventHandler {
 
         RngMeter.guaranteedDye(dye) // Always increment progress by 100% regardless if it gets deleted
 
-        if (cloverModifier == 0) {
-            cloverModifier = 1
+        if (archfiendModifier == 0) {
+            archfiendModifier = 1
             return // Dye deleted, skip everything
         }
 
@@ -146,7 +146,7 @@ object DyeEventHandler {
                     ChatUtils.addLocalChatMessage("It took " +
                             "${StringUtils.formatTime(timeSinceLast)} for your " +
                             "${StringUtils.toOrdinal(it.dropped)} " +
-                            (if (cloverModifier == 2) "and ${StringUtils.toOrdinal(it.dropped + 1)} " else "") +
+                            (if (archfiendModifier == 2) "and ${StringUtils.toOrdinal(it.dropped + 1)} " else "") +
                             "${dye.colorCode}$dye ${WHITE}Dye.", true)
                 }
             }
@@ -163,7 +163,7 @@ object DyeEventHandler {
                     SoundUtils.playCustomUserSound(Dyes.customDyeSound)
             }
             // Add a 2nd dye if doubled
-            if (cloverModifier == 2) {
+            if (archfiendModifier == 2) {
                 it.dropped++
                 if (!dye.isShopDye()) {
                     it.dyesDropped.add(DyeDropped(System.currentTimeMillis(), it.progress))
@@ -172,7 +172,7 @@ object DyeEventHandler {
                 }
             }
         }
-        cloverModifier = 1
+        archfiendModifier = 1
         MedalIntegration.saveDyeClip(dye)
         ConfigManager.save()
         DyeAddons.debug("Captured Dye drop: $dye", DebugCategories.DYE_EVENT)
