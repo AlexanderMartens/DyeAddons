@@ -11,7 +11,7 @@ import anlg.dyeaddons.utils.calc.VisitorTable
 import net.minecraft.network.chat.Component
 import java.text.DecimalFormat
 
-class CopperCalculator(
+class BrassCalculator(
     x: Int,
     y: Int,
     width: Int,
@@ -21,12 +21,12 @@ class CopperCalculator(
     y,
     width,
     height,
-    Component.literal("Copper Dye"),
+    Component.literal("Brass Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
         "Visitors per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Visitors per hour"), Parsers.FLOAT),
         "Finnegan Blooming Business" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Finnegan Blooming Business")),
-        "Copper Talisman Level" to DropDownCalcWidget(x, y, width, 25, Component.literal("Copper Talisman Level"), listOf("None", "Talisman", "Ring", "Artifact")),
+        "Brass Talisman Level" to DropDownCalcWidget(x, y, width, 25, Component.literal("Brass Talisman Level"), listOf("None", "Talisman", "Ring", "Artifact")),
         "Charmed Visitors" to DropDownCalcWidget(x, y, width, 25, Component.literal("Charmed Visitors"), listOf("None", "All", "Rare+", "Legendary+", "Mythic+", "Special"))
     )
 ) {
@@ -41,7 +41,7 @@ class CopperCalculator(
         }
         val visitorsPerHour = context.getFloat("Visitors per hour")
         val bloomingBusiness = context.getBoolean("Finnegan Blooming Business")
-        val copperTalisman = when(context.getString("Copper Talisman Level")) {
+        val brassTalisman = when(context.getString("Brass Talisman Level")) {
             "Talisman" -> 1
             "Ring" -> 2
             "Artifact" -> 3
@@ -64,7 +64,7 @@ class CopperCalculator(
 
         val result = VisitorTable(bloomingBusiness,
             fancyVisit, 
-            copperTalisman,
+            brassTalisman,
             charmed).getAverageDropChance() / visitorsPerHour / vincent
         return DecimalFormat("#,###.##").format(result) + " hours"
     }

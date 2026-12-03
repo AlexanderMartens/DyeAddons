@@ -8,7 +8,7 @@ import anlg.dyeaddons.utils.calc.Visitor
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
 
-class CopperStatistics(
+class BrassStatistics(
     x: Int,
     y: Int,
     width: Int,
@@ -18,14 +18,14 @@ class CopperStatistics(
     y,
     width,
     height,
-    Component.literal("Copper Dye"),
+    Component.literal("Brass Dye"),
     listOf(
         StatisticField("Uncommon Visitor Visits", Parsers.INT, true),
         StatisticField("Rare Visitor Visits", Parsers.INT, true),
         StatisticField("Legendary Visitor Visits", Parsers.INT, true),
         StatisticField("Mythic Visitor Visits", Parsers.INT, true),
         StatisticField("Special Visitor Visits", Parsers.INT, true)),
-    Dye.COPPER
+    Dye.BRASS
 ) {
     override fun loadFromApi() {
         val visitorData = ProfileStorage.lastPlayedProfile()?.visitorData

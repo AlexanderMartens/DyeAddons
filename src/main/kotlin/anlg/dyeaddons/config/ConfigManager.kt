@@ -90,17 +90,20 @@ object ConfigManager {
         }
 
         try {
-            val content = configFile.readText()
+            var content = configFile.readText()
             if (content.isBlank()) {
                 data = UserConfig()
                 save()
                 logger.info("Config file is blank")
                 return
             }
+
+            if (data.config.lastVersion.isBlank() || data.config.lastVersion.compareToVersion("0.5.3") < 0)
+                content = copperToBrass(content)
+
             val json = JsonParser.parseString(content).asJsonObject
 
             val defaults = UserConfig()
-
             try {
                 if (json.has("config")) {
                     defaults.config = gson.fromJson(json["config"], UserConfigData::class.java)
@@ -447,5 +450,12 @@ object ConfigManager {
                 }
             }
         }
+    }
+
+    /**
+     * Renames all instances of Copper to Brass following 0.28 update.
+     */
+    private fun copperToBrass(content: String): String {
+        return content.replace("Copper", "Brass")
     }
 }

@@ -109,7 +109,7 @@ class DyeAddons : ClientModInitializer {
 		CeladonTracker.init()
 		CelesteTracker.init()
 		ChocolateTracker.init()
-		CopperTracker.init()
+		BrassTracker.init()
 		CyclamenTracker.init()
 		DarkPurpleTracker.init()
 		DungTracker.init()

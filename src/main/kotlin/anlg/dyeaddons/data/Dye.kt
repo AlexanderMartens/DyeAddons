@@ -73,6 +73,21 @@ enum class Dye(
         ::BoneStatistics,
         "Uses kill data in Hypixel API",
         ColorCodes.WHITE),
+    BRASS(
+        0xB87333,
+        "Appears as a reward from Garden Visitors",
+        mapOf(
+            "Uncommon" to 100_000,
+            "Rare" to 50_000,
+            "Legendary" to 25_000,
+            "Mythic" to 5_000,
+            "Special" to 500,
+            "Charm" to 3,
+        ),
+        ::BrassCalculator,
+        ::BrassStatistics,
+        "Look through the visitor logbook in the garden for visitor data, then click this button",
+        ColorCodes.DARK_GRAY),
     BRICK_RED(
         0xCB4154,
         "Drops from Tarantula Broodfather",
@@ -170,21 +185,6 @@ enum class Dye(
         statistics = ::ChocolateStatistics,
         apiTooltip = "Uses event data in Hypixel API",
         colorCode = ColorCodes.GOLD),
-    COPPER(
-        0xB87333,
-        "Appears as a reward from Garden Visitors",
-        mapOf(
-            "Uncommon" to 100_000,
-            "Rare" to 50_000,
-            "Legendary" to 25_000,
-            "Mythic" to 5_000,
-            "Special" to 500,
-            "Charm" to 3,
-        ),
-        ::CopperCalculator,
-        ::CopperStatistics,
-        "Look through the visitor logbook in the garden for visitor data, then click this button",
-        ColorCodes.DARK_GRAY),
     CYCLAMEN(
         0xF56FA1,
         "Drops from Mobs in the Crimson Isle",
@@ -450,7 +450,7 @@ enum class Dye(
         ColorCodes.GOLD),
     NYANZA(
         0xE9FFDB,
-        "Appears as a reward from Mining Commissions",
+        "Obtained from completing mining commissions",
         mapOf(
             "Commission" to 100_000,
             "Commission (Legacy)" to 250_000,

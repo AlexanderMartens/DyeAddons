@@ -15,9 +15,9 @@ import anlg.dyeaddons.utils.InventoryUtils.findMatchInLore
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.calc.Visitor
 
-object CopperTracker {
+object BrassTracker {
 
-    private val dye = Dye.COPPER
+    private val dye = Dye.BRASS
 
     fun init() {
         EventBus.subscribe(InventoryOpenEvent::class, ::onInventoryOpen)
