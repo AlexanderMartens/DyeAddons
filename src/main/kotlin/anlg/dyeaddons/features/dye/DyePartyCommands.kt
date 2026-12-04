@@ -18,7 +18,8 @@ object DyePartyCommands {
     private fun onPartyCommand(event: PartyCommandEvent) {
         if (!SkyblockUtils.onHypixel || !Dyes.partyCommandToggle) return
 
-        val dye = Dye.fromValue(event.arguments) ?: return
+        if (event.arguments.isEmpty()) return
+        val dye = Dye.entries.firstOrNull { "${it.name} Dye".startsWith(event.arguments, true) } ?: return
 
         val response = when (event.command) {
             "since" -> getSinceResponse(dye)
