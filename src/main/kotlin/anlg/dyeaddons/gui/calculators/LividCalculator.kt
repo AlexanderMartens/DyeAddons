@@ -24,6 +24,8 @@ class LividCalculator(
     Component.literal("Livid Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.LIVID) ?: 0).toString()),
         "M5 Runs per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("M5 Runs per hour"), Parsers.FLOAT),
         "Kismet" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Kismet")),
         "Full Meter" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Full Meter")),
@@ -40,6 +42,7 @@ class LividCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val runsPerHour = context.getFloat("M5 Runs per hour")
         val kismet = context.getBoolean("Kismet")
         val fullMeter = context.getBoolean("Full Meter")
@@ -51,7 +54,7 @@ class LividCalculator(
         val result = if (fullMeter) {
             RngMeter.M5.maxMeter / (runsPerHour * 300f * (1f + pityShard / 100f))
         } else {
-            (Dye.LIVID.getDropRate("M5") / runsPerHour / if (kismet) 2f else 1f )/ vincent
+            (Dye.LIVID.getDropRate("M5") / runsPerHour / if (kismet) 2f else 1f ) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours"
     }

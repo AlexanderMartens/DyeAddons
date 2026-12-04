@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -22,6 +23,8 @@ class TentacleCalculator(
     Component.literal("Tentacle Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.TENTACLE) ?: 0).toString()),
         "Kuudra Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Kuudra Tier"), listOf("Basic", "Hot", "Burning", "Fiery", "Infernal")),
         "Runs per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Runs per hour"), Parsers.FLOAT),
         "Kismet" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Kismet")))
@@ -35,6 +38,7 @@ class TentacleCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val baseChance = Dye.TENTACLE.getDropRate(context.getString("Kuudra Tier"))
         val runsPerHour = context.getFloat("Runs per hour")
         val kismet = context.getBoolean("Kismet")
@@ -42,7 +46,7 @@ class TentacleCalculator(
         if (baseChance == 0.0 || runsPerHour == 0f) {
             return "Invalid Input"
         }
-        val result = baseChance / runsPerHour / vincent / if (kismet) 2f else 1f
+        val result = baseChance / runsPerHour / vincent / (if (kismet) 2f else 1f) / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

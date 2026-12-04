@@ -23,6 +23,8 @@ class PeriwinkleCalculator(
     Component.literal("Periwinkle Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.PERIWINKLE) ?: 0).toString()),
         "Mob Level" to EditTextCalcWidget(x, y, width, 25, Component.literal("Mob Level"), Parsers.INT),
         "Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Kills per hour"), Parsers.FLOAT),
         "Only Runic" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Only Runic")),
@@ -38,6 +40,7 @@ class PeriwinkleCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val baseChance = when(context.getInt("Mob Level")) {
             in 1..49 -> Dye.PERIWINKLE.getDropRate("T1").toFloat()
             in 50..99 -> Dye.PERIWINKLE.getDropRate("T2").toFloat()
@@ -53,7 +56,7 @@ class PeriwinkleCalculator(
         if (killsPerHour == 0f || baseChance == 0f) {
             return "Invalid Input"
         }
-        val result = baseChance / killsPerHour / (1 + magicFind / 100) / vincent
+        val result = baseChance / killsPerHour / (1 + magicFind / 100) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

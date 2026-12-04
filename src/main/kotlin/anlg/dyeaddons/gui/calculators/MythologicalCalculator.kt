@@ -24,6 +24,8 @@ class MythologicalCalculator(
     Component.literal("Mythological Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.MYTHOLOGICAL) ?: 0).toString()),
         "Griffin Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Griffin Rarity"), listOf("Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"), "Mythic"),
         "Burrows per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Burrows per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT,
@@ -43,6 +45,7 @@ class MythologicalCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val griffinRarity = when(context.getString("Griffin Rarity")) {
             "Common" -> MythologicalCreature.COMMON
             "Uncommon" -> MythologicalCreature.UNCOMMON
@@ -68,7 +71,7 @@ class MythologicalCalculator(
         if (burrowsPerHour == 0f) {
             return "Invalid Input"
         }
-        val result = MythologicalTable(tracking, griffinRarity, partySize, sharingRarity).getAverageDropChance() / mobsPerHour / (1f + magicFind / 100f) / vincent
+        val result = MythologicalTable(tracking, griffinRarity, partySize, sharingRarity).getAverageDropChance() / mobsPerHour / (1f + magicFind / 100f) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

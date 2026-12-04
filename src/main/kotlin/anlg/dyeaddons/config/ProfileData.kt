@@ -35,7 +35,7 @@ class ProfileData {
         val overbloom = getMagicFind(dye, DyeMultiplier.OVERBLOOM)
         val meterMultiplier = RngMeter.getDyeMultiplier(dye)?.toFloat() ?: 1.0f
         val miracleChance = dyeModifiers["Miracle Chance"] ?: 0
-        val bucketOfDye = dyeModifiers["Bucket Of Dye"] ?: 0
+        val bucketOfDye = dyeModifiers["Bucket of Dye"] ?: 0
         val paintPalette = dyeModifiers["Paint Palette"] ?: 0
         val fourLeafClover = dyeModifiers["Four-leaf Clover"] ?: 0
         val rotationMultiplier = ConfigManager.data.config.currentDyeRotation?.getMultiplier(dye) ?: 1
@@ -123,6 +123,25 @@ class ProfileData {
         }
 
         return getDyeMultiplier(dye, *multipliers.toTypedArray())
+    }
+
+    /**
+     * Gets the % buff to the dye from things like miracle chance, bucket of dye, painter's palette, and four-leaf clover
+     * @param dye The dye for the buff
+     */
+    fun getDyeBuff(dye: Dye): Float {
+        var buff = 0f
+
+        if (dye != Dye.DARK_PURPLE)
+            buff += dyeModifiers["Paint Palette"] ?: 0
+
+        if (dye !in listOf(Dye.SANGRIA, Dye.CELADON, Dye.DARK_PURPLE)){
+            buff += dyeModifiers["Miracle Chance"]?.div(10f) ?: 0f
+            buff += dyeModifiers["Bucket of Dye"] ?: 0
+            buff += dyeModifiers["Four-leaf Clover"]?.times(4) ?: 0
+        }
+
+        return buff
     }
 
     /**

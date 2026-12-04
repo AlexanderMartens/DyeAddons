@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -21,6 +22,8 @@ class DungCalculator(
     Component.literal("Dung Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.DUNG) ?: 0).toString()),
         "Pests per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Pests per hour"), Parsers.FLOAT),
         "Overbloom" to EditTextCalcWidget(x, y, width, 25, Component.literal("Overbloom"), Parsers.FLOAT)),
 ) {
@@ -33,13 +36,14 @@ class DungCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val pestsPerHour = context.getFloat("Pests per hour")
         val overbloom = context.getFloat("Overbloom")
 
         if (pestsPerHour == 0f) {
             return "Invalid Input"
         }
-        val result = Dye.DUNG.getDropRate("Pest") / pestsPerHour / (1.0 + overbloom / 100.0) / vincent
+        val result = Dye.DUNG.getDropRate("Pest") / pestsPerHour / (1.0 + overbloom / 100.0) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

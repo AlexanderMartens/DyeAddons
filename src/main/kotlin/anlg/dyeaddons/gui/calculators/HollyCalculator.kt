@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -23,6 +24,8 @@ class HollyCalculator(
     Component.literal("Holly Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.HOLLY) ?: 0).toString()),
         "Buying Red Gifts" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Buying Red Gifts"), true),
         "Red Gift Price" to EditTextCalcWidget(x, y, width, 25, Component.literal("Red Gift Price"), Parsers.FLOAT),
         "Red Gifts per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Red Gifts per hour"), Parsers.FLOAT),
@@ -49,6 +52,7 @@ class HollyCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val buyingGifts = context.getBoolean("Buying Red Gifts")
         val giftPrice = context.getFloat("Red Gift Price")
         val giftsPerHour = context.getFloat("Red Gifts per hour")
@@ -63,7 +67,7 @@ class HollyCalculator(
             timeOpeningGifts
         } else {
             timeOpeningGifts + Dye.HOLLY.getDropRate("Red Gift").toFloat() / giftsPerHour
-        } / vincent
+        } / vincent / (1f + dyeBuff / 100f)
 
         return DecimalFormat("#,###.##").format(result) +
                 " hours" +

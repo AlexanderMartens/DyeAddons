@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -21,6 +22,8 @@ class CeladonCalculator(
     Component.literal("Celadon Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.CELADON) ?: 0).toString()),
         "Bacte Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Bacte Kills per hour"), Parsers.FLOAT),
         "Blobbercyst Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Blobbercyst Kills per hour"), Parsers.FLOAT),
         "Leech Supreme Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Leech Supreme Kills per hour"), Parsers.FLOAT),
@@ -38,6 +41,7 @@ class CeladonCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val bactePerHour = context.getFloat("Bacte Kills per hour")
         val blobbercystPerHour = context.getFloat("Blobbercyst Kills per hour")
         val supremePerHour = context.getFloat("Leech Supreme Kills per hour")
@@ -53,7 +57,7 @@ class CeladonCalculator(
                 supremePerHour / Dye.CELADON.getDropRate("Leech Supreme") +
                 blobbercystPerHour / Dye.CELADON.getDropRate("Blobbercyst") +
                 alphaPerHour / Dye.CELADON.getDropRate("Leech Alpha") +
-                swarmPerHour / Dye.CELADON.getDropRate("Leech Swarm")) * (1.0 + magicFind / 100.0)) / vincent
+                swarmPerHour / Dye.CELADON.getDropRate("Leech Swarm")) * (1.0 + magicFind / 100.0)) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

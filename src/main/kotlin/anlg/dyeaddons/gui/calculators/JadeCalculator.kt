@@ -25,6 +25,8 @@ class JadeCalculator(
     Component.literal("Jade Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.JADE) ?: 0).toString()),
         "Nucleus Runs per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Nucleus Runs per hour"), Parsers.FLOAT),
         "Full Meter" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Full Meter")),
         "Pity Attribute" to EditTextCalcWidget(x, y, width, 25, Component.literal("Pity Attribute"), Parsers.INT,
@@ -53,6 +55,7 @@ class JadeCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val runsPerHour = context.getFloat("Nucleus Runs per hour")
         val fullMeter = context.getBoolean("Full Meter")
         val toolsPerHour = context.getFloat("Tool Sets per hour")
@@ -72,7 +75,7 @@ class JadeCalculator(
 
         val runs = if (fullMeter)
             RngMeter.NUCLEUS.maxMeter / 1_000f / (1f + pityShard / 100f)
-        else Dye.JADE.getDropRate("Nucleus").toFloat() / itemsPerBundle / vincent
+        else Dye.JADE.getDropRate("Nucleus").toFloat() / itemsPerBundle / vincent / (1f + dyeBuff / 100f)
         val coins = runs * (partsPrice + goblinPrice + keyPrice)
 
         val result = runs / runsPerHour +

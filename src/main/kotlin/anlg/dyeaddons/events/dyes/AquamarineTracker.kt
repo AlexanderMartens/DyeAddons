@@ -88,6 +88,7 @@ object AquamarineTracker {
         "Nesse",
         "Giant Isopod",
         "Grim Reaper",
+        "Reindrake",
     )
 
     private enum class SeaCreature (val baseChance : Double){

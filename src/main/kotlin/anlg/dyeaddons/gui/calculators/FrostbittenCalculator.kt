@@ -24,6 +24,8 @@ class FrostbittenCalculator(
     Component.literal("Frostbitten Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.FROSTBITTEN) ?: 0).toString()),
         "Lapis Corpses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Lapis Corpses per hour"), Parsers.FLOAT),
         "Umber/Tungsten Corpses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Umber/Tungsten Corpses per hour"), Parsers.FLOAT),
         "Vanguard Corpses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Vanguard Corpses per hour"), Parsers.FLOAT),
@@ -41,6 +43,7 @@ class FrostbittenCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val lapisPerHour = context.getFloat("Lapis Corpses per hour")
         val umbTunPerHour = context.getFloat("Umber/Tungsten Corpses per hour")
         val vanguardPerHour = context.getFloat("Vanguard Corpses per hour")
@@ -65,7 +68,7 @@ class FrostbittenCalculator(
         } else {
             1 / ((4.5f + extraItems) * lapisPerHour / Dye.FROSTBITTEN.getDropRate("Lapis") +
                     (5.5f + extraItems) * umbTunPerHour / Dye.FROSTBITTEN.getDropRate("Umber/Tungsten") +
-                    (7.5f + extraItems) * vanguardPerHour / Dye.FROSTBITTEN.getDropRate("Vanguard")) / vincent
+                    (7.5f + extraItems) * vanguardPerHour / Dye.FROSTBITTEN.getDropRate("Vanguard")) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours"
     }

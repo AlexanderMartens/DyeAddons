@@ -25,6 +25,8 @@ class AquamarineCalculator(
     Component.literal("Aquamarine Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.AQUAMARINE) ?: 0).toString()),
         "Island/Area" to DropDownCalcWidget(x, y, width, 25, Component.literal("Island/Area"),
             listOf("Hub", "Bayou", "Jerry", "Lotus Atoll", "Moonglade Marsh", "Torrhus Canyon",
             "Oasis", "Goblin Holdout", "Jungle", "Mithril Deposits", "Precursor Remnants", "Abandoned Quarry")),
@@ -66,6 +68,7 @@ class AquamarineCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val area = when (context.getString("Island/Area")) {
             "Hub" -> SeaCreatureArea.HUB
             "Bayou" -> SeaCreatureArea.BAYOU
@@ -162,7 +165,7 @@ class AquamarineCalculator(
             doubleHookChance,
             partySize,
             sharingRarity,
-        ).hoursForDye(Dye.AQUAMARINE, magicFind, bloodshot) / vincent
+        ).hoursForDye(Dye.AQUAMARINE, magicFind, bloodshot) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

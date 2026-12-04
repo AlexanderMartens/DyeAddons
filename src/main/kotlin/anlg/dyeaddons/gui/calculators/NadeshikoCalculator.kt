@@ -25,6 +25,8 @@ class NadeshikoCalculator(
     Component.literal("Nadeshiko Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.NADESHIKO) ?: 0).toString()),
         "Experiment Type" to DropDownCalcWidget(x, y, width, 25, Component.literal("Experiment Type"), listOf("Supreme", "Transcendent", "Metaphysical"), default = "Metaphysical"),
         "Full Meter" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Full Meter")),
         "Pity Attribute" to EditTextCalcWidget(x, y, width, 25, Component.literal("Pity Attribute"), Parsers.INT,
@@ -45,6 +47,7 @@ class NadeshikoCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val dropRate = Dye.NADESHIKO.getDropRate(context.getString("Experiment Type")).toFloat()
         val pityShard = context.getInt("Pity Attribute")
 
@@ -54,7 +57,7 @@ class NadeshikoCalculator(
         if (dropRate == 0f || (meter && meterPerExperiment == 0f)) {
             return "Invalid Input"
         }
-        val result = if (meter) RngMeter.EXPERIMENTATION.maxMeter / meterPerExperiment else dropRate / vincent
+        val result = if (meter) RngMeter.EXPERIMENTATION.maxMeter / meterPerExperiment else dropRate / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " experiments"
     }
 }

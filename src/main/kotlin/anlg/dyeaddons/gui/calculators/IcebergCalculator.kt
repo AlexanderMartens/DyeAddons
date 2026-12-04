@@ -25,6 +25,8 @@ class IcebergCalculator(
     Component.literal("Iceberg Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.ICEBERG) ?: 0).toString()),
         "Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Catches per hour"), Parsers.FLOAT),
         "Double Hook Chance" to EditTextCalcWidget(x, y, width, 25, Component.literal("Double Hook Chance"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT,
@@ -65,6 +67,7 @@ class IcebergCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val catchesPerHour = context.getFloat("Catches per hour")
         val doubleHookChance = context.getFloat("Double Hook Chance")
         val magicFind = context.getFloat("Magic Find")
@@ -145,7 +148,7 @@ class IcebergCalculator(
             doubleHookChance,
             partySize,
             sharingRarity,
-        ).hoursForDye(Dye.ICEBERG, magicFind, bloodshot) / vincent
+        ).hoursForDye(Dye.ICEBERG, magicFind, bloodshot) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

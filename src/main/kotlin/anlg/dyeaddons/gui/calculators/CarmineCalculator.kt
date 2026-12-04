@@ -25,6 +25,8 @@ class CarmineCalculator(
     Component.literal("Carmine Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.CARMINE) ?: 0).toString()),
         "Island/Area" to DropDownCalcWidget(x, y, width, 25, Component.literal("Island/Area"),
             listOf("Crimson Isle", "Magma Fields", "Precursor Remnants", "Moonglade Marsh")),
         "Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Catches per hour"), Parsers.FLOAT),
@@ -60,6 +62,7 @@ class CarmineCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val area = when (context.getString("Island/Area")) {
             "Crimson Isle" -> SeaCreatureArea.CRIMSON_ISLE
             "Magma Fields" -> SeaCreatureArea.MAGMA_FIELDS
@@ -133,7 +136,7 @@ class CarmineCalculator(
             doubleHookChance,
             partySize,
             sharingRarity,
-        ).hoursForDye(Dye.CARMINE, magicFind, bloodshot) / vincent
+        ).hoursForDye(Dye.CARMINE, magicFind, bloodshot) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

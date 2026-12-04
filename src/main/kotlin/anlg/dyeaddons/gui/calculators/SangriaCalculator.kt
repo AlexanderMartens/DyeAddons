@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -23,6 +24,8 @@ class SangriaCalculator(
     Component.literal("Sangria Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.SANGRIA) ?: 0).toString()),
         "Boss Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Boss Tier"), listOf("Tier 1", "Tier 2", "Tier 3", "Tier 4", "Tier 5"), default = "Tier 4"),
         "Bosses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Bosses per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT),
@@ -39,6 +42,7 @@ class SangriaCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val tier = context.getString("Boss Tier")
         val bossesPerHour = context.getFloat("Bosses per hour")
         val magicFind = context.getFloat("Magic Find")
@@ -60,13 +64,13 @@ class SangriaCalculator(
         val motes = if (fullMeter) {
             RngMeter.VAMPIRE.maxMeter / xpPerBoss  * motesPerBoss
         } else {
-            oddsPerBoss / (1f + magicFind / 100f) * motesPerBoss / vincent
+            oddsPerBoss / (1f + magicFind / 100f) * motesPerBoss / vincent / (1f + dyeBuff / 100f)
         }
 
         val result = if (fullMeter) {
             RngMeter.VAMPIRE.maxMeter / (bossesPerHour * xpPerBoss)
         } else {
-            (oddsPerBoss / (1f + magicFind / 100f) / (bossesPerHour)) / vincent
+            (oddsPerBoss / (1f + magicFind / 100f) / (bossesPerHour)) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours and ${DecimalFormat("#,###.##").format(motes)} motes"
     }

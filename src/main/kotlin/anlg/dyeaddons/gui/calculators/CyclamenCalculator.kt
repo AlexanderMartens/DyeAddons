@@ -22,6 +22,8 @@ class CyclamenCalculator(
     Component.literal("Cyclamen Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.CYCLAMEN) ?: 0).toString()),
         "Base Chance" to DropDownCalcWidget(x, y, width, 25, Component.literal("Tier of Mob"), listOf("T1", "T2", "T3")),
         "Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Kills per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT,
@@ -36,6 +38,7 @@ class CyclamenCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val baseChance = when(context.getString("Base Chance")) {
             "T1" -> Dye.CYCLAMEN.getDropRate("T1").toFloat()
             "T2" -> Dye.CYCLAMEN.getDropRate("T2").toFloat()
@@ -48,7 +51,7 @@ class CyclamenCalculator(
         if (killsPerHour == 0f || baseChance == 0f) {
             return "Invalid Input"
         }
-        val result = baseChance / killsPerHour / (1.0 + magicFind / 100.0) / vincent
+        val result = baseChance / killsPerHour / (1.0 + magicFind / 100.0) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

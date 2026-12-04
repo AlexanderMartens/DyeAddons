@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -22,6 +23,8 @@ class EmeraldCalculator(
     Component.literal("Emerald Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.EMERALD) ?: 0).toString()),
         "Safaris per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Safaris per hour"), Parsers.FLOAT),
         "Common Critters per Safari" to EditTextCalcWidget(x, y, width, 25, Component.literal("Common Critters per Safari"), Parsers.FLOAT),
         "Uncommon Critters per Safari" to EditTextCalcWidget(x, y, width, 25, Component.literal("Uncommon Critters per Safari"), Parsers.FLOAT),
@@ -40,6 +43,7 @@ class EmeraldCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val safarisPerHour = context.getFloat("Safaris per hour")
         val commonCritter = context.getFloat("Common Critters per Safari")
         val uncommonCritter = context.getFloat("Uncommon Critters per Safari")
@@ -60,7 +64,7 @@ class EmeraldCalculator(
                 rareCritter / Dye.EMERALD.getDropRate("Rare") +
                 epicCritter / Dye.EMERALD.getDropRate("Epic") +
                 legendaryCritter / Dye.EMERALD.getDropRate("Legendary")) *
-                (1f + (Dye.EMERALD.getDropRate("Sparkling") - 1) / sparklingChance) / vincent
+                (1f + (Dye.EMERALD.getDropRate("Sparkling") - 1) / sparklingChance) / vincent / (1f + dyeBuff / 100f)
         val result = safaris / safarisPerHour
         return DecimalFormat("#,###.##").format(safaris) + " safaris and " +
                 DecimalFormat("#,###.##").format(result) + " hours"

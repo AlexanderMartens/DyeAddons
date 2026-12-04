@@ -1,6 +1,8 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
+import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
 import anlg.dyeaddons.gui.widgets.CheckboxCalcWidget
 import anlg.dyeaddons.gui.widgets.DropDownCalcWidget
@@ -22,6 +24,8 @@ class TreasureCalculator(
     Component.literal("Treasure Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.TREASURE) ?: 0).toString()),
         "Fishing Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Fishing Catches per hour"), Parsers.FLOAT),
         "Treasure Chance" to EditTextCalcWidget(x, y, width, 25, Component.literal("Treasure Chance"), Parsers.FLOAT),
         "Hermit Crab Level" to EditTextCalcWidget(x, y, width, 25, Component.literal("Hermit Crab Level"), Parsers.INT),
@@ -44,6 +48,7 @@ class TreasureCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val catchesPerHour = context.getFloat("Fishing Catches per hour")
         val treasureChance = context.getFloat("Treasure Chance")
         val hermitCrab = context.getInt("Hermit Crab Level")
@@ -75,7 +80,7 @@ class TreasureCalculator(
         if (junkFishing) outstandingBuff += maggot / 100f
         if (luckyReforge) outstandingBuff += 0.07f
 
-        val result = TreasureTable(greatBuff, outstandingBuff).getAverageDropChance() / catchesPerHour / (treasureChance / 100) / vincent
+        val result = TreasureTable(greatBuff, outstandingBuff).getAverageDropChance() / catchesPerHour / (treasureChance / 100) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }
