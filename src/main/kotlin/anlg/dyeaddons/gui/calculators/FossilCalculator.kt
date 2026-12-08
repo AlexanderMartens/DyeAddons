@@ -24,6 +24,8 @@ class FossilCalculator(
     Component.literal("Fossil Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.FOSSIL) ?: 0).toString()),
         "Buying Suspicious Scrap" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Buying Suspicious Scrap"), true),
         "Suspicious Scrap Price" to EditTextCalcWidget(x, y, width, 25, Component.literal("Suspicious Scrap Price"), Parsers.FLOAT),
         "Suspicious Scrap per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Suspicious Scrap per hour"), Parsers.FLOAT),
@@ -57,6 +59,7 @@ class FossilCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val buyingScrap = context.getBoolean("Buying Suspicious Scrap")
         val scrapPrice = context.getFloat("Suspicious Scrap Price")
         val scrapPerHour = context.getFloat("Suspicious Scrap per hour")
@@ -80,7 +83,8 @@ class FossilCalculator(
         val scrap = Dye.FOSSIL.getDropRate("Excavator") /
                 (1f + prehistorian / 100f) /
                 vincent /
-                (if (citrines > 0f) dropsPerScrap else (clicksPerScrap / 54f * dropsPerScrap))
+                (if (citrines > 0f) dropsPerScrap else (clicksPerScrap / 54f * dropsPerScrap)) /
+                (1f + dyeBuff / 100f)
 
         val scrapGrind = scrap / if (!buyingScrap) 100f / (100f - essencePerScrap) else 1f
 

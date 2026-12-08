@@ -38,6 +38,7 @@ class MidnightStatistics(
         StatisticField("Spooky Mob Kills", Parsers.INT, true),
         StatisticField("Bat Pinata Kills", Parsers.INT, true),
         StatisticField("Headless Horseman Kills", Parsers.INT, true),
+        StatisticField("Headless Horseman (Lootshare)", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT)),
     Dye.MIDNIGHT,
     requiresApi = true
@@ -65,6 +66,7 @@ class MidnightStatistics(
         val epicLootshare = profileStats?.sumOfBestiary(listOf("werewolf"))?.minus(epic)?.coerceAtLeast(0) ?: 0
         val legendaryLootshare = profileStats?.sumOfBestiary(listOf("phantom_fisherman"))?.minus(legendary)?.coerceAtLeast(0) ?: 0
         val mythicLootshare = profileStats?.sumOfBestiary(listOf("grim_reaper"))?.minus(mythic)?.coerceAtLeast(0) ?: 0
+        val headlessLootshare = profileStats?.sumOfBestiary(listOf("horseman_horse"))?.minus(headlessKills)?.coerceAtLeast(0) ?: 0
 
         (this.widgets["Common Sea Creatures"]?.widget as EditBox).value = common.toString()
         (this.widgets["Uncommon Sea Creatures"]?.widget as EditBox).value = uncommon.toString()
@@ -82,6 +84,7 @@ class MidnightStatistics(
         (this.widgets["Epic Sea Creatures (Lootshare)"]?.widget as EditBox).value = epicLootshare.toString()
         (this.widgets["Legendary Sea Creatures (Lootshare)"]?.widget as EditBox).value = legendaryLootshare.toString()
         (this.widgets["Mythic Sea Creatures (Lootshare)"]?.widget as EditBox).value = mythicLootshare.toString()
+        (this.widgets["Headless Horseman (Lootshare)"]?.widget as EditBox).value = headlessLootshare.toString()
     }
 
     override fun getProgress(): Double {
@@ -113,6 +116,7 @@ class MidnightStatistics(
         val spookyKills = context.getMultipliedInt("Spooky Mob Kills")
         val batKills = context.getMultipliedInt("Bat Pinata Kills")
         val headlessKills = context.getMultipliedInt("Headless Horseman Kills")
+        val headlessLootshare = context.getMultipliedInt("Headless Horseman (Lootshare)")
         val magicFind = context.getFloat("Magic Find")
 
 
@@ -135,7 +139,8 @@ class MidnightStatistics(
                 mythicSeaCreatureLootshare / dye.getDropRate("Mythic") / 5.0 +
                 spookyKills / dye.getDropRate("Spooky") +
                 batKills / dye.getDropRate("Bat") +
-                headlessKills / dye.getDropRate("Horseman")) * (1.0 + magicFind / 100.0)
+                headlessKills / dye.getDropRate("Horseman") +
+                headlessLootshare / dye.getDropRate("Horseman") / 5.0) * (1.0 + magicFind / 100.0)
 
         return legacyProgress + currentProgress
     }

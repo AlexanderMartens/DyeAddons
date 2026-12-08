@@ -24,6 +24,8 @@ class NecronCalculator(
     Component.literal("Necron Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.NECRON) ?: 0).toString()),
         "M7 Runs per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("M7 Runs per hour"), Parsers.FLOAT),
         "Kismet" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Kismet")),
         "Full Meter" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Full Meter")),
@@ -40,6 +42,7 @@ class NecronCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val runsPerHour = context.getFloat("M7 Runs per hour")
         val kismet = context.getBoolean("Kismet")
         val fullMeter = context.getBoolean("Full Meter")
@@ -51,7 +54,7 @@ class NecronCalculator(
         val result = if (fullMeter) {
             RngMeter.M7.maxMeter / (runsPerHour * 300f * (1f + pityShard / 100f))
         } else {
-            (Dye.NECRON.getDropRate("M7") / runsPerHour / if (kismet) 2f else 1f )/ vincent
+            (Dye.NECRON.getDropRate("M7") / runsPerHour / if (kismet) 2f else 1f ) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours"
     }

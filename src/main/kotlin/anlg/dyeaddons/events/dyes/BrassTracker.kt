@@ -15,9 +15,9 @@ import anlg.dyeaddons.utils.InventoryUtils.findMatchInLore
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.calc.Visitor
 
-object CopperTracker {
+object BrassTracker {
 
-    private val dye = Dye.COPPER
+    private val dye = Dye.BRASS
 
     fun init() {
         EventBus.subscribe(InventoryOpenEvent::class, ::onInventoryOpen)
@@ -93,7 +93,8 @@ object CopperTracker {
                         DyeMultiplier.VINCENT,
                         DyeMultiplier.BUCKET_OF_DYE,
                         DyeMultiplier.MIRACLE_CHANCE,
-                        DyeMultiplier.PAINT_PALETTE)
+                        DyeMultiplier.PAINT_PALETTE,
+                        DyeMultiplier.FOUR_LEAF_CLOVER)
 
             FakeDyeDrop.rollFakeDyeDrop(
                 Dye.WILD_STRAWBERRY,
@@ -136,7 +137,8 @@ object CopperTracker {
                         DyeMultiplier.VINCENT,
                         DyeMultiplier.BUCKET_OF_DYE,
                         DyeMultiplier.MIRACLE_CHANCE,
-                        DyeMultiplier.PAINT_PALETTE)
+                        DyeMultiplier.PAINT_PALETTE,
+                        DyeMultiplier.FOUR_LEAF_CLOVER)
 
             ProfileStorage.lastPlayedProfile()?.dyeData[Dye.WILD_STRAWBERRY]?.progress += dropRate
         }

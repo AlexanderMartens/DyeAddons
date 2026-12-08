@@ -7,6 +7,7 @@ import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.CalcValue
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
+import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.gui.calculators.AbstractCalculator
 import anlg.dyeaddons.gui.widgets.AbstractCalcWidget
 import anlg.dyeaddons.gui.widgets.CheckboxCalcWidget
@@ -14,8 +15,11 @@ import anlg.dyeaddons.gui.widgets.DropDownCalcWidget
 import anlg.dyeaddons.gui.widgets.EditTextCalcWidget
 import anlg.dyeaddons.utils.ChatUtils
 import anlg.dyeaddons.utils.StringUtils
+import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
+import java.net.URI
 
 data class StatisticField(
     val key : String,
@@ -42,6 +46,9 @@ abstract class AbstractStatistics(
 ) {
 
     companion object {
+
+        private val SKYBLOCKPV_URI = URI("https://modrinth.com/mod/skyblock-profile-viewer")
+        private val BETTERPV_URI = URI("https://modrinth.com/mod/betterpv")
 
         private fun buildWidgets(
             fields : List<StatisticField>,
@@ -274,7 +281,7 @@ abstract class AbstractStatistics(
 
     fun getFromApi() {
         if (requiresApi && !ProfileCache.isAvailable()) {
-            ChatUtils.addLocalChatMessage("Profile data not loaded. Open Profile Viewer (/pv) first to load profile.", true)
+            checkProfileViewer()
             return
         }
 
@@ -287,5 +294,19 @@ abstract class AbstractStatistics(
 
     override fun getOutput() : String {
         return StringUtils.formatProgress(getProgress()) + " odds of " + message.string
+    }
+
+    private fun checkProfileViewer() {
+        if (!FabricLoader.getInstance().isModLoaded("skyblockpv") && !FabricLoader.getInstance().isModLoaded("betterpv")) {
+            ChatUtils.addLocalChatMessage(Component.literal("Unable to access Hypixel API. Download ")
+                .append(Component.literal("${AQUA}${UNDERLINE}Skyblock Profile Viewer")
+                    .withStyle { it.withClickEvent(ClickEvent.OpenUrl(SKYBLOCKPV_URI)) })
+                .append(Component.literal(" or "))
+                .append(Component.literal("${AQUA}${UNDERLINE}Better Skyblock Profile Viewer")
+                    .withStyle { it.withClickEvent(ClickEvent.OpenUrl(BETTERPV_URI)) })
+                .append(Component.literal(" mod for this button to work.")), true)
+        } else {
+            ChatUtils.addLocalChatMessage("Profile data not loaded. Open Profile Viewer (/pv) first to load profile.", true)
+        }
     }
 }

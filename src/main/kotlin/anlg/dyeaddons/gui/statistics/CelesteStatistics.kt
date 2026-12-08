@@ -26,6 +26,7 @@ class CelesteStatistics(
         StatisticField("T2 Sven Packmaster Kills", Parsers.INT, true),
         StatisticField("T3 Sven Packmaster Kills", Parsers.INT, true),
         StatisticField("T4 Sven Packmaster Kills", Parsers.INT, true),
+        StatisticField("T5 Sven Packmaster Kills", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
         StatisticField("Metered Dyes", Parsers.INT),
     ),
@@ -39,11 +40,13 @@ class CelesteStatistics(
         val t2Kills = slayerStats?.get("boss_kills_tier_1")?.asInt ?: 0
         val t3Kills = slayerStats?.get("boss_kills_tier_2")?.asInt ?: 0
         val t4Kills = slayerStats?.get("boss_kills_tier_3")?.asInt ?: 0
+        val t5Kills = slayerStats?.get("boss_kills_tier_4")?.asInt ?: 0
 
         (this.widgets["T1 Sven Packmaster Kills"]?.widget as EditBox).value = t1Kills.toString()
         (this.widgets["T2 Sven Packmaster Kills"]?.widget as EditBox).value = t2Kills.toString()
         (this.widgets["T3 Sven Packmaster Kills"]?.widget as EditBox).value = t3Kills.toString()
         (this.widgets["T4 Sven Packmaster Kills"]?.widget as EditBox).value = t4Kills.toString()
+        (this.widgets["T5 Sven Packmaster Kills"]?.widget as EditBox).value = t5Kills.toString()
     }
 
     override fun getProgress(): Double {
@@ -53,6 +56,7 @@ class CelesteStatistics(
         val t2Kills = context.getMultipliedInt("T2 Sven Packmaster Kills")
         val t3Kills = context.getMultipliedInt("T3 Sven Packmaster Kills")
         val t4Kills = context.getMultipliedInt("T4 Sven Packmaster Kills")
+        val t5Kills = context.getMultipliedInt("T5 Sven Packmaster Kills")
         val magicFind = context.getFloat("Magic Find")
         val meteredDyes = context.getInt("Metered Dyes")
 
@@ -69,7 +73,8 @@ class CelesteStatistics(
         val currentProgress = (t1Kills / dye.getDropRate("T1") +
                 t2Kills / dye.getDropRate("T2") +
                 t3Kills / dye.getDropRate("T3") +
-                t4Kills / dye.getDropRate("T4")) * (1.0 + magicFind / 100.0)
+                t4Kills / dye.getDropRate("T4") +
+                t5Kills / dye.getDropRate("T5")) * (1.0 + magicFind / 100.0)
 
         return legacyProgress + currentProgress + meteredDyes
     }

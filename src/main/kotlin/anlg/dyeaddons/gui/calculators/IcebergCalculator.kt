@@ -25,6 +25,8 @@ class IcebergCalculator(
     Component.literal("Iceberg Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.ICEBERG) ?: 0).toString()),
         "Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Catches per hour"), Parsers.FLOAT),
         "Double Hook Chance" to EditTextCalcWidget(x, y, width, 25, Component.literal("Double Hook Chance"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT,
@@ -35,9 +37,9 @@ class IcebergCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Spooky", "Common")),
+            listOf("None", "Hotspot", "Spooky", "Common", "Uncommon", "Rare", "Epic")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab", "Bat", "Megalodon")),
         "Drake Piper Perk" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Drake Piper Perk")),
@@ -65,6 +67,7 @@ class IcebergCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val catchesPerHour = context.getFloat("Catches per hour")
         val doubleHookChance = context.getFloat("Double Hook Chance")
         val magicFind = context.getFloat("Magic Find")
@@ -80,6 +83,12 @@ class IcebergCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             "Spooky" -> FishingBait.SPOOKY
@@ -92,6 +101,9 @@ class IcebergCalculator(
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Spooky" -> FishingRodHook.SPOOKY
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             else -> null
         }
         val pet = when (context.getString("Pet")) {
@@ -136,7 +148,7 @@ class IcebergCalculator(
             doubleHookChance,
             partySize,
             sharingRarity,
-        ).hoursForDye(Dye.ICEBERG, magicFind, bloodshot) / vincent
+        ).hoursForDye(Dye.ICEBERG, magicFind, bloodshot) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

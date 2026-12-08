@@ -3,6 +3,7 @@ package anlg.dyeaddons.utils
 import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.Dye
+import anlg.dyeaddons.features.dye.RealDyeOddsMessage
 import anlg.dyeaddons.settings.categories.DebugCategories
 import anlg.dyeaddons.utils.extensions.incrementInt
 import kotlin.math.min
@@ -57,6 +58,7 @@ enum class RngMeter(val maxMeter: Int, val meterName: String, val dye: Dye) {
             ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.progress += 1.0
             ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics?.incrementInt("Metered Dyes")
             meterData.progress -= meter.maxMeter
+            RealDyeOddsMessage.fullMeterDye = true
             DyeAddons.debug("Captured 100% metered dye for $dye", DebugCategories.DYE_EVENT)
         }
     }

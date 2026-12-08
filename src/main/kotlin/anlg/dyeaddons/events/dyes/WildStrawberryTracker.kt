@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 
-// Vincent handled in CopperTracker
+// Vincent handled in BrassTracker
 object WildStrawberryTracker {
 
     private val dye = Dye.WILD_STRAWBERRY

@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -21,6 +22,8 @@ class SecretCalculator(
     Component.literal("Secret Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.SECRET) ?: 0).toString()),
         "Secrets per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Secrets per hour"), Parsers.FLOAT))
 ) {
     override fun getOutput(): String {
@@ -32,12 +35,13 @@ class SecretCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val secretsPerHour = context.getFloat("Secrets per hour")
 
         if (secretsPerHour == 0f) {
             return "Invalid Input"
         }
-        val result = Dye.SECRET.getDropRate("Secret") / secretsPerHour / vincent
+        val result = Dye.SECRET.getDropRate("Secret") / secretsPerHour / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

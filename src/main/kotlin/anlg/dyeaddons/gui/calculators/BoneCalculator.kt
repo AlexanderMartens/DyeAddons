@@ -22,6 +22,8 @@ class BoneCalculator(
     Component.literal("Bone Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.BONE) ?: 0).toString()),
         "Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Kills per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT,
             defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[Dye.BONE]?.statistics["Magic Find"]?.asFloat()?.toString() ?: "")),
@@ -35,13 +37,14 @@ class BoneCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val killsPerHour = context.getFloat("Kills per hour")
         val magicFind = context.getFloat("Magic Find")
 
         if (killsPerHour == 0f) {
             return "Invalid Input"
         }
-        val result = Dye.BONE.getDropRate("Skeleton") / killsPerHour / (1 + magicFind / 100) / vincent
+        val result = Dye.BONE.getDropRate("Skeleton") / killsPerHour / (1 + magicFind / 100) / vincent / (1f + dyeBuff / 100f)
         return DecimalFormat("#,###.##").format(result) + " hours"
     }
 }

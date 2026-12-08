@@ -9,6 +9,7 @@ import anlg.dyeaddons.events.models.ChatEvent
 import anlg.dyeaddons.events.models.MobKillEvent
 import anlg.dyeaddons.features.dye.FakeDyeDrop
 import anlg.dyeaddons.settings.categories.DebugCategories
+import anlg.dyeaddons.settings.categories.Dyes
 import anlg.dyeaddons.utils.SkyblockUtils
 
 object PearlescentTracker {
@@ -106,19 +107,45 @@ object PearlescentTracker {
                         DyeMultiplier.VINCENT,
                         DyeMultiplier.BUCKET_OF_DYE,
                         DyeMultiplier.MIRACLE_CHANCE,
-                        DyeMultiplier.PAINT_PALETTE)
+                        DyeMultiplier.PAINT_PALETTE,
+                        DyeMultiplier.FOUR_LEAF_CLOVER)
                 }
 
         ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.progress += dropRate
+
+        val fakeDropRate = if (Dyes.fakeDyeLegacyDropRate) {
+            when (mobType) {
+                PearlescentType.T1 -> dye.getDropRate("T1 (Legacy)")
+                PearlescentType.T2 -> dye.getDropRate("T2 (Legacy)")
+                PearlescentType.T3 -> dye.getDropRate("T3 (Legacy)")
+                PearlescentType.BOSS -> dye.getDropRate("T3 (Legacy)")
+                PearlescentType.SUPERIOR -> dye.getDropRate("Superior (Legacy)")
+            }
+        } else {
+            mobType.dropRate
+        }
+        val fakeDropChance = 1.0 / fakeDropRate *
+                if (mobType !in setOf(PearlescentType.BOSS, PearlescentType.SUPERIOR)) {
+                    stats.getDyeMultiplier(dye)
+                } else {
+                    stats.getDyeMultiplier(
+                        dye,
+                        DyeMultiplier.VINCENT,
+                        DyeMultiplier.BUCKET_OF_DYE,
+                        DyeMultiplier.MIRACLE_CHANCE,
+                        DyeMultiplier.PAINT_PALETTE,
+                        DyeMultiplier.FOUR_LEAF_CLOVER)
+                }
+
         if (mobType !in setOf(PearlescentType.BOSS, PearlescentType.SUPERIOR)) {
             FakeDyeDrop.rollFakeDyeDrop(dye,
-                mobType.dropRate,
-                dropRate,
+                fakeDropRate,
+                fakeDropChance,
                 stats.getMagicFind(dye, DyeMultiplier.MAGIC_FIND))
         } else {
             FakeDyeDrop.rollFakeDyeDrop(dye,
-                mobType.dropRate,
-                dropRate)
+                fakeDropRate,
+                fakeDropChance)
         }
     }
 }

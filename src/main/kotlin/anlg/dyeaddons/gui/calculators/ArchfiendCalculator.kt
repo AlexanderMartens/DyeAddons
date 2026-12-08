@@ -1,5 +1,6 @@
 package anlg.dyeaddons.gui.calculators
 
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.CalcContext
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.data.Parsers
@@ -23,6 +24,8 @@ class ArchfiendCalculator(
     Component.literal("Archfiend Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.ARCHFIEND) ?: 0).toString()),
         "Buying Archfiend Dice" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Buying Archfiend Dice"), true),
         "Archfiend Dice Price" to EditTextCalcWidget(x, y, width, 25, Component.literal("Archfiend Dice Price"), Parsers.FLOAT),
         "High Class Archfiend Dice Price" to EditTextCalcWidget(x, y, width, 25, Component.literal("High Class Archfiend Dice Price"), Parsers.FLOAT),
@@ -54,6 +57,7 @@ class ArchfiendCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val buyingDice = context.getBoolean("Buying Archfiend Dice")
         val archfiendPrice = context.getFloat("Archfiend Dice Price")
         val highClassPrice = context.getFloat("High Class Archfiend Dice Price")
@@ -67,29 +71,29 @@ class ArchfiendCalculator(
         val archfiendDropRate = Dye.ARCHFIEND.getDropRate("Archfiend")
         val highClassDropRate = Dye.ARCHFIEND.getDropRate("High Class")
 
-        val shouldRollArchfiend = (archfiendDropRate / 24f / vincent * (archfiendPrice + 984_000f)) <
-                (highClassDropRate / 16f / vincent * (highClassPrice + 5_600_000)) || highClassPrice == 0f
+        val shouldRollArchfiend = (archfiendDropRate / 24f / vincent / (1f + dyeBuff / 100f) * (archfiendPrice + 984_000f)) <
+                (highClassDropRate / 16f / vincent / (1f + dyeBuff / 100f) * (highClassPrice + 5_600_000)) || highClassPrice == 0f
 
         val hours = if (buyingDice) {
             0f
         } else {
             val archfiendPerHour = (0.01f * (1f + magicFind / 100f)) * bossesPerHour
             val highclassPerHour = (0.0025f * (1f + magicFind / 100f)) * bossesPerHour
-            1f / (archfiendPerHour / (archfiendDropRate / 24f / vincent) + highclassPerHour / (highClassDropRate / 16f / vincent))
+            1f / (archfiendPerHour / (archfiendDropRate / 24f / vincent / (1f + dyeBuff / 100f)) + highclassPerHour / (highClassDropRate / 16f / vincent / (1f + dyeBuff / 100f)))
         }
 
         var result : String
 
         if (!buyingDice) result = DecimalFormat("#,###.##").format(hours) + " hours" else {
             if (shouldRollArchfiend) {
-                result = DecimalFormat("#,###").format(archfiendDropRate / 24f / vincent) +
+                result = DecimalFormat("#,###").format(archfiendDropRate / 24f / vincent / (1f + dyeBuff / 100f)) +
                         " archfiend dice and " +
-                        DecimalFormat("#,###").format(archfiendDropRate / 24f / vincent * (archfiendPrice + 984_000f)) +
+                        DecimalFormat("#,###").format(archfiendDropRate / 24f / vincent / (1f + dyeBuff / 100f) * (archfiendPrice + 984_000f)) +
                         " coins"
             } else {
-                result = DecimalFormat("#,###").format(highClassDropRate / 16f / vincent) +
+                result = DecimalFormat("#,###").format(highClassDropRate / 16f / vincent / (1f + dyeBuff / 100f)) +
                         " high class archfiend dice and " +
-                        DecimalFormat("#,###").format(highClassDropRate / 16f / vincent * (highClassPrice + 5_600_000)) +
+                        DecimalFormat("#,###").format(highClassDropRate / 16f / vincent / (1f + dyeBuff / 100f) * (highClassPrice + 5_600_000)) +
                         " coins"
             }
         }

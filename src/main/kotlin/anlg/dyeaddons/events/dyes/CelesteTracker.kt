@@ -32,6 +32,7 @@ object CelesteTracker {
                 "II" -> 2
                 "III" -> 3
                 "IV" -> 4
+                "V" -> 5
                 else -> 0
             }
             updateDyeStats(tier)
@@ -43,11 +44,12 @@ object CelesteTracker {
                 "II" -> 2
                 "III" -> 3
                 "IV" -> 4
+                "V" -> 5
                 else -> return
             }
             val stats = ProfileStorage.lastPlayedProfile() ?: return
 
-            val fakeDropRate = if (Dyes.fakeDyeLegacyDropRate) {
+            val fakeDropRate = if (Dyes.fakeDyeLegacyDropRate && tier <= 4) {
                 dye.getDropRate("T$tier (Legacy)")
             } else {
                 dye.getDropRate("T$tier")
@@ -64,7 +66,7 @@ object CelesteTracker {
     }
 
     private fun updateDyeStats(tier : Int) {
-        if (tier !in 1..4) return
+        if (tier !in 1..5) return
         val stats = ProfileStorage.lastPlayedProfile() ?: return
 
         DyeAddons.debug("Tracked Tier $tier wolf boss kill", DebugCategories.DYE_PROGRESS_EVENT)
@@ -72,7 +74,7 @@ object CelesteTracker {
     }
 
     private fun updateDyeProgress(tier : Int) {
-        if (tier !in 1..4) return
+        if (tier !in 1..5) return
 
         val baseOdds = dye.getDropRate("T$tier")
 

@@ -58,8 +58,7 @@ object AquamarineTracker {
         "Nightmare",
     )
     private val epicMobs = setOf(
-        "Guardian Defender",
-        "Deep Sea Protector",
+        "Outpost Protector",
         "Manta Ray",
         "Bayou Sludge",
         "Drowned Captain",
@@ -70,7 +69,7 @@ object AquamarineTracker {
         "Werewolf",
     )
     private val legendaryMobs = setOf(
-        "Water Hydra",
+        "Hub Defender",
         "Blue Ringed Octopus",
         "Abyssal Miner",
         "Alligator",
@@ -82,12 +81,14 @@ object AquamarineTracker {
         "Phantom Fisher"
     )
     private val mythicMobs = setOf(
+        "Water Hydra",
         "Wiki Tiki",
         "Titanoboa",
         "Frog Prince",
         "Nesse",
         "Giant Isopod",
         "Grim Reaper",
+        "Reindrake",
     )
 
     private enum class SeaCreature (val baseChance : Double){

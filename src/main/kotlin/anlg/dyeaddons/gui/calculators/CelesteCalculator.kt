@@ -24,7 +24,9 @@ class CelesteCalculator(
     Component.literal("Celeste Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
-        "Boss Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Boss Tier"), listOf("Tier 1", "Tier 2", "Tier 3", "Tier 4"), default = "Tier 4"),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.CELESTE) ?: 0).toString()),
+        "Boss Tier" to DropDownCalcWidget(x, y, width, 25, Component.literal("Boss Tier"), listOf("Tier 1", "Tier 2", "Tier 3", "Tier 4", "Tier 5"), default = "Tier 5"),
         "Bosses per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Bosses per hour"), Parsers.FLOAT),
         "Magic Find" to EditTextCalcWidget(x, y, width, 25, Component.literal("Magic Find"), Parsers.FLOAT),
         "Aatrox Slayer XP Buff" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Aatrox Slayer XP Buff")),
@@ -44,6 +46,7 @@ class CelesteCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val tier = context.getString("Boss Tier")
         val bossesPerHour = context.getFloat("Bosses per hour")
         val magicFind = context.getFloat("Magic Find")
@@ -57,6 +60,7 @@ class CelesteCalculator(
             "Tier 2" -> Triple(7500f, 25f, Dye.CELESTE.getDropRate("T2").toFloat())
             "Tier 3" -> Triple(20000f, 100f, Dye.CELESTE.getDropRate("T3").toFloat())
             "Tier 4" -> Triple(50000f, 500f, Dye.CELESTE.getDropRate("T4").toFloat())
+            "Tier 5" -> Triple(100000f, 1500f, Dye.CELESTE.getDropRate("T5").toFloat())
             else -> Triple(0f, 0f, 0f)
         }
 
@@ -67,13 +71,13 @@ class CelesteCalculator(
         val coins = if (fullMeter) {
             RngMeter.WOLF.maxMeter / (xpPerBoss * xpBuff * (1f + pityShard / 100f)) * coinsPerBoss * slashedPricing
         } else {
-            oddsPerBoss / (1f + magicFind / 100f) * coinsPerBoss * slashedPricing / vincent
+            oddsPerBoss / (1f + magicFind / 100f) * coinsPerBoss * slashedPricing / vincent / (1f + dyeBuff / 100f)
         }
 
         val result = if (fullMeter) {
             RngMeter.WOLF.maxMeter / (bossesPerHour * xpPerBoss * xpBuff * (1f + pityShard / 100f))
         } else {
-            (oddsPerBoss / (1f + magicFind / 100f) / (bossesPerHour)) / vincent
+            (oddsPerBoss / (1f + magicFind / 100f) / (bossesPerHour)) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours and ${DecimalFormat("#,###.##").format(coins)} coins"
     }

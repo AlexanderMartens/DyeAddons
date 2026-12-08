@@ -25,6 +25,8 @@ class MidnightCalculator(
     Component.literal("Midnight Dye"),
     mapOf(
         "Vincent Dye Buff" to DropDownCalcWidget(x, y, width, 25, Component.literal("Vincent Dye Buff"), listOf("1x", "2x", "3x")),
+        "Dye buff %" to EditTextCalcWidget(x, y, width, 25, Component.literal("Dye buff %"), Parsers.FLOAT,
+            defaultValue = (ProfileStorage.lastPlayedProfile()?.getDyeBuff(Dye.MIDNIGHT) ?: 0).toString()),
         "Fishing" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Fishing"), true),
         "Headless Horseman Kills per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Headless Horseman Kills per hour"), Parsers.FLOAT),
         "Catches per hour" to EditTextCalcWidget(x, y, width, 25, Component.literal("Catches per hour"), Parsers.FLOAT),
@@ -37,9 +39,9 @@ class MidnightCalculator(
         "Sharing Rarity" to DropDownCalcWidget(x, y, width, 25, Component.literal("Sharing Rarity"),
             listOf("None", "All", "Legendary+", "Only Mythic")),
         "Bait" to DropDownCalcWidget(x, y, width, 25, Component.literal("Bait"),
-            listOf("None", "Whale", "Hotspot", "Spooky", "Shark", "Worm", "Carrot")),
+            listOf("None", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Whale", "Hotspot", "Spooky", "Shark", "Carrot")),
         "Hook" to DropDownCalcWidget(x, y, width, 25, Component.literal("Hook"),
-            listOf("None", "Hotspot", "Spooky", "Common", "Puddle Jumper")),
+            listOf("None", "Hotspot", "Spooky", "Common", "Uncommon", "Rare", "Epic", "Puddle Jumper")),
         "Pet" to DropDownCalcWidget(x, y, width, 25, Component.literal("Pet"),
             listOf("Other", "Hermit Crab", "Bat", "Megalodon")),
         "Hotspot" to CheckboxCalcWidget(x, y, width, 25, Component.literal("Hotspot")),
@@ -102,6 +104,7 @@ class MidnightCalculator(
             "3x" -> 3f
             else -> 1f
         }
+        val dyeBuff = context.getFloat("Dye buff %")
         val fishing = context.getBoolean("Fishing")
         val horsemanKillsPerHour = context.getFloat("Headless Horseman Kills per hour")
         val catchesPerHour = context.getFloat("Catches per hour")
@@ -119,12 +122,17 @@ class MidnightCalculator(
         }
         val bait = when (context.getString("Bait")) {
             "None" -> null
+            "Common" -> FishingBait.COMMON
+            "Uncommon" -> FishingBait.UNCOMMON
+            "Rare" -> FishingBait.RARE
+            "Epic" -> FishingBait.EPIC
+            "Legendary" -> FishingBait.LEGENDARY
+            "Mythic" -> FishingBait.MYTHIC
             "Whale" -> FishingBait.WHALE
             "Hotspot" -> FishingBait.HOTSPOT
             "Spooky" -> FishingBait.SPOOKY
             "Shark" -> FishingBait.SHARK
             "Carrot" -> FishingBait.CARROT
-            "Worm" -> FishingBait.WORM
             else -> null
         }
         val hook = when (context.getString("Hook")) {
@@ -132,6 +140,9 @@ class MidnightCalculator(
             "Hotspot" -> FishingRodHook.HOTSPOT
             "Spooky" -> FishingRodHook.SPOOKY
             "Common" -> FishingRodHook.COMMON
+            "Uncommon" -> FishingRodHook.UNCOMMON
+            "Rare" -> FishingRodHook.RARE
+            "Epic" -> FishingRodHook.EPIC
             "Puddle Jumper" -> FishingRodHook.PUDDLE_JUMPER
             else -> null
         }
@@ -160,7 +171,7 @@ class MidnightCalculator(
         val result : Float
         if (fishing) {
             result = SeaCreatureTable(SeaCreatureFluid.WATER,
-                SeaCreatureArea.NORMAL_WATER,
+                SeaCreatureArea.BASIC,
                 events.toList(),
                 hook,
                 bait,
@@ -176,9 +187,9 @@ class MidnightCalculator(
                 doubleHookChance,
                 partySize,
                 sharingRarity,
-            ).hoursForDye(Dye.MIDNIGHT, magicFind, bloodshot) / vincent
+            ).hoursForDye(Dye.MIDNIGHT, magicFind, bloodshot) / vincent / (1f + dyeBuff / 100f)
         } else {
-            result = Dye.MIDNIGHT.getDropRate("Horseman").toFloat() / horsemanKillsPerHour / (1f + magicFind / 100f) / vincent
+            result = Dye.MIDNIGHT.getDropRate("Horseman").toFloat() / horsemanKillsPerHour / (1f + magicFind / 100f) / vincent / (1f + dyeBuff / 100f)
         }
         return DecimalFormat("#,###.##").format(result) + " hours" +
                 if (!fishing) " and " + DecimalFormat("#,###").format(result * horsemanKillsPerHour) + " Horseman's Candles" else ""

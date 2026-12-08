@@ -92,7 +92,6 @@ class AquamarineStatistics(
         val epic = playerStats?.sumOfKills(listOf(
             "deep_sea_protector",
             "ent",
-            "guardian_defender",
             "oasis_sheep",
             "oasis_rabbit",
             "bayou_sludge",
@@ -107,8 +106,8 @@ class AquamarineStatistics(
         val legendary = playerStats?.sumOfKills(listOf(
             "zombie_miner",
             "blue_ringed_octopus",
+            "guardian_defender",
             "guardian_emperor",
-            "water_hydra",
             "alligator",
             "puddle_jumper",
             "silkbreeze",
@@ -117,6 +116,7 @@ class AquamarineStatistics(
             "phantom_fisherman",
         )) ?: 0
         val mythic = playerStats?.sumOfKills(listOf(
+            "water_hydra",
             "wiki_tiki",
             "titanoboa",
             "frog_prince",
@@ -174,7 +174,6 @@ class AquamarineStatistics(
         val epicLootshare = profileStats?.sumOfBestiary(listOf(
             "deep_sea_protector",
             "ent",
-            "guardian_defender",
             "oasis_sheep",
             "oasis_rabbit",
             "bayou_sludge",
@@ -189,8 +188,8 @@ class AquamarineStatistics(
         val legendaryLootshare = profileStats?.sumOfBestiary(listOf(
             "zombie_miner",
             "blue_ringed_octopus",
+            "guardian_defender",
             "guardian_emperor",
-            "water_hydra",
             "alligator",
             "puddle_jumper",
             "silkbreeze",
@@ -199,6 +198,7 @@ class AquamarineStatistics(
             "phantom_fisherman",
         ))?.minus(legendary)?.coerceAtLeast(0) ?: 0
         val mythicLootshare = profileStats?.sumOfBestiary(listOf(
+            "water_hydra",
             "wiki_tiki",
             "titanoboa",
             "frog_prince",

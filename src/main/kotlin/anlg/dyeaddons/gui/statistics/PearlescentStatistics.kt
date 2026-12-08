@@ -79,15 +79,16 @@ class PearlescentStatistics(
         val bossKills = context.getMultipliedInt("Boss Kills")
         val magicFind = context.getFloat("Magic Find")
 
+        val legacyProgress = (legacyT1Kills / dye.getDropRate("T1 (Legacy)") +
+                legacyT2Kills / dye.getDropRate("T2 (Legacy)") +
+                legacyT3Kills / dye.getDropRate("T3 (Legacy)")) *
+                (1.0 + legacyMagicFind / 100.0) * (1.0 + legacyLooting * 0.15) +
+                legacyBossKills / dye.getDropRate("T3 (Legacy)")
+
         val currentProgress = (t1Kills / dye.getDropRate("T1") +
                 t2Kills / dye.getDropRate("T2") +
                 t3Kills / dye.getDropRate("T3")) * (1.0 + magicFind / 100.0) +
                 bossKills / dye.getDropRate("T3")
-        val legacyProgress = (legacyT1Kills / dye.getDropRate("T1") +
-                legacyT2Kills / dye.getDropRate("T2") +
-                legacyT3Kills / dye.getDropRate("T3")) *
-                (1.0 + legacyMagicFind / 100.0) * (1.0 + legacyLooting * 0.15) +
-                legacyBossKills / dye.getDropRate("T3")
 
         return currentProgress + legacyProgress
     }

@@ -60,6 +60,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
+    var realDyeOddsMessageToggle by boolean(false) {
+        this.name = Translated("Show real dye odds")
+        this.description = Translated("Modifies the drop chance under the dye message to show what the real odds are including magic find/overbloom, meter, and other dye modifiers.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_3)
+    }
+
     init {
         separator {
             this.title = "Dye Animation"
@@ -70,6 +76,12 @@ object Dyes : CategoryKt("Dyes") {
         this.name = Translated("Toggle Dye Animation")
         this.description = Translated("Plays a custom dye animation when you get a dye.")
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
+    }
+
+    var dyeAnimationShopToggle by boolean(false) {
+        this.name = Translated("Also play animation for shop dyes")
+        this.description = Translated("Plays the dye animation when you get a purchased dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_3)
     }
 
     init {
