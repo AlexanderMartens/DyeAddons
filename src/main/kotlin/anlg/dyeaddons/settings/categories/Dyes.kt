@@ -230,6 +230,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_4_0)
     }
 
+    var medalClipPhoenix by boolean(false) {
+        this.name = Translated("Clip Phoenix Pets")
+        this.description = Translated("Saves a medal clip when you drop a phoenix pet.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_4)
+    }
+
     var medalClipDurationSeconds by int(30) {
         this.range = 1..120
         this.slider = true

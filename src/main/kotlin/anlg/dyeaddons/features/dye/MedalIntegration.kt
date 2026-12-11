@@ -25,6 +25,26 @@ object MedalIntegration {
         .connectTimeout(Duration.ofSeconds(2))
         .build()
 
+    /**
+     * Saves a clip to medal with the id and name.
+     * @param id The numeric id of the clip.
+     * @param name The name of the clip
+     */
+    fun saveClip(id: Int, name: String) {
+        if (!Dyes.medalClipToggle) return
+
+        saveClip(MedalEvent(
+            id.toString(),
+            name,
+            Dyes.medalClipDurationSeconds,
+            Dyes.medalCaptureDelayMs
+        ))
+    }
+
+    /**
+     * Uses medal auto clipping to save a clip for a dye.
+     * @param dye The dye to clip
+     */
     fun saveDyeClip(dye: Dye) {
         if (!Dyes.medalClipDyes) return
         if (dye.isShopDye() && !Dyes.medalClipPurchaseDyes) return
