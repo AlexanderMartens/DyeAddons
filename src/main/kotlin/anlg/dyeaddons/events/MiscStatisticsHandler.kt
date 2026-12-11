@@ -12,6 +12,7 @@ import anlg.dyeaddons.settings.categories.General
 import anlg.dyeaddons.utils.InventoryUtils
 import anlg.dyeaddons.utils.InventoryUtils.findMatchInLore
 import anlg.dyeaddons.utils.SkyblockUtils
+import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
 
 // Grabs statistics for things not in api (visitors, bingo points, commissions, etc.)
@@ -72,18 +73,18 @@ object MiscStatisticsHandler {
     }
 
     private fun getTalismans(event : InventoryOpenEvent) {
-        if (event.slots.any {
-            it.item.hoverName.contains(Component.literal("Bucket of Dye"))
-            }) {
-            ProfileStorage.lastPlayedProfile()?.dyeModifiers["Bucket of Dye"] = 1
-            DyeAddons.debug("Grabbed Bucket of Dye", DebugCategories.MENU_EVENT)
-        }
-        if (event.slots.any {
-                it.item.hoverName.contains(Component.literal("Four-leaf Clover"))
-            }) {
-            ProfileStorage.lastPlayedProfile()?.dyeModifiers["Four-leaf Clover"] = 1
-            General.fourLeafClover = true
-            DyeAddons.debug("Grabbed Four-leaf Clover", DebugCategories.MENU_EVENT)
+        event.slots.forEach { slot ->
+            if (slot.item.hoverName.string.contains("Bucket of Dye")) {
+                val hasAccessory = slot.item.components.get(DataComponents.CUSTOM_DATA) != null
+                ProfileStorage.lastPlayedProfile()?.dyeModifiers["Bucket of Dye"] = if (hasAccessory) 1 else 0
+                DyeAddons.debug("Grabbed Bucket of Dye: $hasAccessory", DebugCategories.MENU_EVENT)
+            }
+            if (slot.item.hoverName.string.contains("Four-leaf Clover")) {
+                val hasAccessory = slot.item.components.get(DataComponents.CUSTOM_DATA) != null
+                ProfileStorage.lastPlayedProfile()?.dyeModifiers["Four-leaf Clover"] = if (hasAccessory) 1 else 0
+                General.fourLeafClover = hasAccessory
+                DyeAddons.debug("Grabbed Four-leaf Clover: $hasAccessory", DebugCategories.MENU_EVENT)
+            }
         }
     }
 
