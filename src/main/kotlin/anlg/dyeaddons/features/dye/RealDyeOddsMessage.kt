@@ -97,7 +97,7 @@ object RealDyeOddsMessage {
                 }            }
             else -> ""
         } + " ${ColorCodes.DARK_GRAY}(${"%.7f".format((1.0 / newOdds * 100.0)
-            .coerceAtMost(100.0)).trimEnd('0').trimEnd('.')}%)"
+            .coerceAtMost(100.0)).trimEnd('0').trimEnd('.', ',')}%)"
 
         val magicFindText = when (magicFindType) {
             " Magic Find" -> " ${ColorCodes.AQUA}(+${magicFind?.toInt()}$magicFindSymbol Magic Find)"

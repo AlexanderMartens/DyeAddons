@@ -106,7 +106,8 @@ object AquamarineTracker {
 
     private fun onMobKillEvent(event: MobKillEvent) {
         if (!SkyblockUtils.hypixelMain ||
-            !SkyblockUtils.isInSkyblock()) return
+            !SkyblockUtils.isInSkyblock() ||
+            SkyblockUtils.getWorldName() == "Private Island") return
 
         val mobName = event.mobName
 

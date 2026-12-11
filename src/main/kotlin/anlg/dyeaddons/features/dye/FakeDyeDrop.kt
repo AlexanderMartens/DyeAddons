@@ -148,7 +148,7 @@ object FakeDyeDrop {
                 }            }
             else -> ""
         } + " ${ColorCodes.DARK_GRAY}(${"%.7f".format((1.0 / baseChance * 100.0)
-            .coerceAtMost(100.0)).trimEnd('0').trimEnd('.')}%)"
+            .coerceAtMost(100.0)).trimEnd('0').trimEnd('.', ',')}%)"
 
         val magicFindText = if (magicFind != null) {
             if (dye in listOf(Dye.DUNG, Dye.WILD_STRAWBERRY)) {
