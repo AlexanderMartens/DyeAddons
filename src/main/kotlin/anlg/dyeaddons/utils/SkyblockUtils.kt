@@ -4,6 +4,8 @@ import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.config.ConfigManager
+import anlg.dyeaddons.config.Gamemode
+import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.SkyblockZone
 import anlg.dyeaddons.events.EventBus
 import anlg.dyeaddons.events.models.ClientDisconnectEvent
@@ -105,11 +107,15 @@ object SkyblockUtils {
     }
 
     private fun checkProfile() {
-        var newProfile = TabListUtils.getLineAfter("Profile:").trim().split(" ").getOrElse(0) { "" }
+        val profile = TabListUtils.getLineAfter("Profile:").trim().split(" ")
+        var newProfile = profile.getOrElse(0) { "" }
+        val gamemode = Gamemode.entries.firstOrNull { it.icon == profile.getOrNull(1) } ?: Gamemode.NORMAL
+
         if (cachedWorldName == "The Rift") newProfile = newProfile.reversed()
         profileName = newProfile
         if (!profileName.isEmpty()) {
             ConfigManager.data.players[mc.player?.uuid]?.lastPlayedProfile = profileName
+            ProfileStorage.lastPlayedProfile()?.gamemode = gamemode
         }
     }
 

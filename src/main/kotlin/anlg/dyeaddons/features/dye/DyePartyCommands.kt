@@ -18,6 +18,16 @@ object DyePartyCommands {
     private fun onPartyCommand(event: PartyCommandEvent) {
         if (!SkyblockUtils.onHypixel || !Dyes.partyCommandToggle) return
 
+        if (event.command in listOf("rngrating", "rating")) {
+            ChatUtils.sendPartyMessage(getRngRatingResponse(event.arguments))
+            return
+        }
+
+        if (event.command in listOf("luck", "dyeluck")) {
+            ChatUtils.sendPartyMessage(getDyeLuckResponse(event.arguments))
+            return
+        }
+
         if (event.arguments.isEmpty()) return
         val dye = Dye.entries.firstOrNull { "${it.name} Dye".startsWith(event.arguments, true) } ?: return
 
@@ -53,5 +63,27 @@ object DyePartyCommands {
         val dropped = dyeData?.dropped ?: 0
 
         return "$dye Dyes dropped: $dropped"
+    }
+
+    private fun getRngRatingResponse(arguments: String): String {
+        val unweightedRating = "%.1f".format(RngRating.getUnweightedRating())
+        val weightedRating = "%.1f".format(RngRating.getWeightedRating())
+
+        return when (arguments.lowercase()) {
+            "weighted" -> "Weighted RNG Rating: $weightedRating"
+            "unweighted" -> "Unweighted RNG Rating: $unweightedRating"
+            else -> "Unweighted RNG Rating: $unweightedRating, Weighted RNG Rating: $weightedRating"
+        }
+    }
+
+    private fun getDyeLuckResponse(arguments: String): String {
+        val weighted = arguments != "unweighted"
+        val luckiest = RngRating.luckiestDye(weighted) ?: return ""
+        val unluckiest = RngRating.unluckiestDye(weighted) ?: return ""
+
+        return "Luckiest dye (${if (weighted) "weighted" else "unweighted"}): " +
+                "${luckiest.first} (${if (luckiest.second > 0.0) "+" else ""}${"%.1f".format(luckiest.second)}), " +
+                "Unluckiest dye (${if (weighted) "weighted" else "unweighted"}): " +
+                "${unluckiest.first} (${if (unluckiest.second > 0.0) "+" else ""}${"%.1f".format(unluckiest.second)})"
     }
 }

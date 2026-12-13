@@ -17,6 +17,13 @@ enum class DyeMultiplier {
     VINCENT,
 }
 
+enum class Gamemode(val icon: String) {
+    NORMAL(""),
+    IRONMAN("♲"),
+    BINGO("Ⓑ"),
+    STRANDED("☀"),
+}
+
 class ProfileData {
     val dyeData : MutableMap<Dye, DyeData> = Dye.entries.associateWith { DyeData() }.toMutableMap()
     val dyeModifiers : MutableMap<String, Int> = mutableMapOf()
@@ -24,6 +31,7 @@ class ProfileData {
     var visitorData : List<VisitorData> = listOf()
     val uniqueDyes : Int get() = dyeData.count { it.value.dropped >= 1 }
     val rotationData : MutableMap<Int, RotationData> = mutableMapOf()
+    var gamemode : Gamemode? = null
 
     /**
      * Gets the multiplier of the dye.

@@ -4,7 +4,9 @@ import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.DyeAddons.Companion.mc
 import anlg.dyeaddons.config.ConfigManager
 import anlg.dyeaddons.config.ProfileStorage
+import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.data.Dye
+import anlg.dyeaddons.features.dye.RngRating
 import anlg.dyeaddons.gui.widgets.*
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.extensions.openScreen
@@ -15,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
+import net.minecraft.util.FormattedCharSequence
 import java.awt.Color
 import kotlin.math.max
 import kotlin.math.sign
@@ -136,6 +139,20 @@ class DyesScreen(
         onClick = { mc.openScreen(ResourcefulConfigScreen.getFactory("dyeaddons").apply(null)) }
     )
 
+    private val rngRatingButton = ActionButton(
+        1,
+        1,
+        1,
+        1,
+        rngRatingButtonText(),
+        onClick = { ConfigManager.data.config.rngRatingType = if (ConfigManager.data.config.rngRatingType == "unweighted") "weighted" else "unweighted"
+            message = rngRatingButtonText()
+            hoverMessage = rngRatingButtonHoverText() },
+        hasBackground = false,
+        hoverMessage = rngRatingButtonHoverText(),
+        textScale = 2f,
+        )
+
     override fun init() {
         super.init()
         for (panel in filteredPanels) {
@@ -147,6 +164,7 @@ class DyesScreen(
         addRenderableWidget(progressButton)
         addRenderableWidget(meterButton)
         addRenderableWidget(configButton)
+        addRenderableWidget(rngRatingButton)
     }
 
     private var maxScrollOffset = (dyes.size + numCols - 1) / numCols - numRows
@@ -243,6 +261,7 @@ class DyesScreen(
         } else {
            ProfileStorage.lastPlayedProfileName()
         }
+        val gamemodeIcon = ProfileStorage.lastPlayedProfile()?.gamemode?.icon ?: ""
         context.withScale(
             width / 2,
             panelY,
@@ -250,7 +269,7 @@ class DyesScreen(
         ) {
             context.centeredText(
                 textRenderer,
-                if (profileName != null) "Dyes on $ign - $profileName" else "",
+                if (profileName != null) "Dyes on $ign - $profileName $gamemodeIcon" else "",
                 0,
                 -textRenderer.lineHeight,
             Color(255, 255, 255, 255).rgb
@@ -337,6 +356,12 @@ class DyesScreen(
         configButton.x = width - 50
         configButton.y = 0
 
+        // Rng Rating
+        rngRatingButton.width = (textRenderer.width(rngRatingButton.message) * rngRatingButton.textScale).toInt()
+        rngRatingButton.height = 25
+        rngRatingButton.x = panelX + panelWidth / 2 - rngRatingButton.width / 2
+        rngRatingButton.y = panelY + panelHeight
+
         super.extractRenderState(context, mouseX, mouseY, delta)
     }
 
@@ -388,5 +413,49 @@ class DyesScreen(
 
     override fun onClose() {
         minecraft.openScreen(parent)
+    }
+
+    private fun rngRatingButtonText(): Component {
+        val ratingType = ConfigManager.data.config.rngRatingType
+        val rngRating = if (ratingType == "unweighted") RngRating.getUnweightedRating() else RngRating.getWeightedRating()
+
+        return Component.literal("${when (rngRating) {
+                    in Double.NEGATIVE_INFINITY..<-100.0 -> RED
+                    in -100.0..100.0 -> YELLOW
+                    else -> "$GREEN" 
+                }}" +
+                "${if (rngRating > 0.0) "+" else ""}${"%.1f".format(rngRating)}")
+    }
+
+    private fun rngRatingButtonHoverText(): List<FormattedCharSequence> {
+        val ratingType = ConfigManager.data.config.rngRatingType
+        val luckiest = RngRating.luckiestDye(ratingType != "unweighted") ?: return emptyList()
+        val unluckiest = RngRating.unluckiestDye(ratingType != "unweighted") ?: return emptyList()
+
+        val luckiestNumber = "${when (luckiest.second) {
+            in Double.NEGATIVE_INFINITY..<-10.0 -> RED
+            in -10.0..10.0 -> YELLOW
+            else -> "$GREEN"
+        }}" + "${if (luckiest.second > 0.0) "+" else ""}${"%.1f".format(luckiest.second)}"
+        val unluckiestNumber = "${when (unluckiest.second) {
+            in Double.NEGATIVE_INFINITY..<-10.0 -> RED
+            in -10.0..10.0 -> YELLOW
+            else -> "$GREEN"
+        }}" + "${if (unluckiest.second > 0.0) "+" else ""}${"%.1f".format(unluckiest.second)}"
+
+        return listOf(Component.literal("This is your Rng Rating (${if (ratingType == "unweighted") "Unweighted" else "Weighted"})").visualOrderText)
+            .plus(when (ratingType) {
+            "unweighted" -> listOf(Component.literal("Each dye you get adds +100. Every 1% progress is -1").visualOrderText,
+                Component.literal("Luckiest dye: ${luckiest.first.colorCode}${luckiest.first} $luckiestNumber").visualOrderText,
+                Component.literal("Unluckiest dye: ${unluckiest.first.colorCode}${unluckiest.first} $unluckiestNumber").visualOrderText,
+                Component.literal("").visualOrderText,
+                Component.literal("${YELLOW}Click to show weighted Rng Rating!").visualOrderText)
+            else -> listOf(Component.literal("Each dye you get adds +100. Every 1% progress is -1").visualOrderText,
+                Component.literal("Dyes are weighted by their difficulty and averaged to 100").visualOrderText,
+                Component.literal("Luckiest dye: ${luckiest.first.colorCode}${luckiest.first} $luckiestNumber").visualOrderText,
+                Component.literal("Unluckiest dye: ${unluckiest.first.colorCode}${unluckiest.first} $unluckiestNumber").visualOrderText,
+                Component.literal("").visualOrderText,
+                Component.literal("${YELLOW}Click to show unweighted Rng Rating!").visualOrderText)
+        })
     }
 }
