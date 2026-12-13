@@ -59,8 +59,8 @@ object HellwispTimer : TextOverlayProvider {
 
         if (event.entity !is Ghast || !event.entity.isInZone(SkyblockZone.HELLWISP)) return
 
-        if (hellwispTimer < 10 * 20) {
-            hellwispTimer = 15 * 20
+        if (hellwispTimer < 3 * 20) {
+            hellwispTimer = 12 * 20
             SoundUtils.playSound()
         }
     }

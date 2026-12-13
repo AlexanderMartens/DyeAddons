@@ -12,6 +12,7 @@ data class UserConfigData(
     var progressType: ProgressType = ProgressType.TOTAL,
     var atLeastXDyesProgressType: Int = 1,
     var meterProgressBar : Boolean = false,
+    var rngRatingType : String = "weighted",
     var cachedSbYear : Int = 0,
     var lastVersion : String = "",
 ) {

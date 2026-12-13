@@ -27,7 +27,13 @@ class PearlescentStatistics(
         StatisticField("T2 Mob Kills", Parsers.INT, true),
         StatisticField("T3 Mob Kills", Parsers.INT, true),
         StatisticField("Boss Kills", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("1/10m Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("1/5m Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("1/100k Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Boss Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting", Parsers.INT, isLegacy = true)),
     Dye.PEARLESCENT,
     requiresApi = true
 ) {

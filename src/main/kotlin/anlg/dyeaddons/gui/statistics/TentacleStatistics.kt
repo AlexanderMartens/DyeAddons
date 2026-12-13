@@ -26,7 +26,12 @@ class TentacleStatistics(
         StatisticField("Hot Kuudra Completions + Kismets Used", Parsers.INT, true),
         StatisticField("Burning Kuudra Completions + Kismets Used", Parsers.INT, true),
         StatisticField("Fiery Kuudra Completions + Kismets Used", Parsers.INT, true),
-        StatisticField("Infernal Kuudra Completions + Kismets Used", Parsers.INT, true)),
+        StatisticField("Infernal Kuudra Completions + Kismets Used", Parsers.INT, true),
+        StatisticField("Basic Kuudra Completions + Kismets Used", Parsers.INT, true, isLegacy = true),
+        StatisticField("Hot Kuudra Completions + Kismets Used", Parsers.INT, true, isLegacy = true),
+        StatisticField("Burning Kuudra Completions + Kismets Used", Parsers.INT, true, isLegacy = true),
+        StatisticField("Fiery Kuudra Completions + Kismets Used", Parsers.INT, true, isLegacy = true),
+        StatisticField("Infernal Kuudra Completions + Kismets Used", Parsers.INT, true, isLegacy = true)),
     Dye.TENTACLE,
     requiresApi = true
 ) {

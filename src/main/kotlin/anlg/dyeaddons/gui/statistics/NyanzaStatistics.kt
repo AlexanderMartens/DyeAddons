@@ -19,7 +19,8 @@ class NyanzaStatistics(
     height,
     Component.literal("Nyanza Dye"),
     listOf(
-        StatisticField("Mining Commissions Completed", Parsers.INT, true)),
+        StatisticField("Mining Commissions Completed", Parsers.INT, true),
+        StatisticField("Mining Commissions Completed", Parsers.INT, true, isLegacy = true)),
     Dye.NYANZA
 ) {
     override fun loadFromApi() {

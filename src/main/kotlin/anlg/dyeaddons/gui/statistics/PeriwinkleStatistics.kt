@@ -22,7 +22,10 @@ class PeriwinkleStatistics(
         StatisticField("T3 Runic Kills", Parsers.INT, true),
         StatisticField("T4 Runic Kills", Parsers.INT, true),
         StatisticField("T5 Runic Kills", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Runic Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting", Parsers.INT, isLegacy = true)),
     Dye.PERIWINKLE
 ) {
     /** Not using because its very inaccurate

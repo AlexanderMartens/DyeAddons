@@ -7,6 +7,7 @@ As a dye dropped from a mob, midnight dye is affected by magic find. Headless ho
 Method 1: Headless Horseman
 You can spawn headless horseman in the wilderness or graveyard in the hub at night or during the spooky festival.
 Spawn the horseman in an enclosed area and kill it with an aspect of the dragon's ability because it has no cooldown.
+If you are doing this in a party for lootshare, please let the spawner get the last hit.
 If you kill the horse instead of the horseman, bestiary magic find will not apply.
 
 Method 2: Spooky fishing

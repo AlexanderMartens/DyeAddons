@@ -30,6 +30,11 @@ class PeltStatistics(
         StatisticField("Endangered Animal Kills", Parsers.INT, true),
         StatisticField("Elusive Animal Kills", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Trackable Animal Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Untrackable Animal Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Undetected Animal Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Endangered Animal Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Elusive Animal Kills", Parsers.INT, true, isLegacy = true),
     ),
     Dye.PELT,
     requiresApi = true

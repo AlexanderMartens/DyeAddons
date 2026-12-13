@@ -6,16 +6,21 @@ As a dye dropped from a mob, pearlescent dye is affected by magic find. Magic fi
 
 Method 1: Endermites
 The most popular choice of grinding this dye is killing endermites. When you mine endstone without using a stonk, there is a chance to spawn an endermite. Endermites can spawn from blocks broken from Mining Spread, so you will want to get as much of that stat as possible. You can also have another person mine endstone for you and follow them while killing the endermites that they spawn. There is a cap of endermites that can be spawned at a time, so it's best to only have one person grinding per lobby and kill frequently.
-There are a few good spots to mine for endermites, all in the dragon's nest. If you are killing your own endermites, you will want a big open area to loop around. The area in the front and behind the ender altar are the best for this. To kill the endermites, you can either use a hyperion/spirit scepter or any big aoe weapon after spawning a bunch of endermites or use the fire veil and a gemstone gauntlet to continuously mine.
+There are a few good spots to mine for endermites, all in the dragon's nest. If you are killing your own endermites, you will want a big open area to loop around. The area in the front and behind the ender altar are the best for this. To kill the endermites, you should use the redstone repulsor pet item. This makes your pet shoot a laser to damage nearby enemies while mining with damage scaling with your mining fortune. The laser kills endermites in two hits, so you need to try to stay in one area while mining.
 If someone else is mining for you, you will want to make a big loop in the back of the dragon's nest. Follow closely behind them and kill the endermites they spawn with either hyperion or spirit scepter. You will need to have a flare active to not run out of mana.
 
-Gear:
-- 4/4 Glossy Mineral if mining, 3/4 Infernal Aurora + Clover Helmet if only killing
-- Heroic Hyperion/Spirit Scepter w/ looting 7 and ultimate wise 5
+Gear (solo):
+- 4/4 Glossy Mineral if mining
 - Bloodshot belt
-- SOS Flare (not needed if you are solo)
-- Any pickaxe/drill with Fleet (looting 7 on tool if you are using fire veil) - Rarity doesn't matter after reforge qol
-- Endermite pet w/ unalloyed speed for extra endstone
+- Any pickaxe/drill with Fleet and looting 7 - Rarity doesn't matter after reforge qol
+- Endermite or Black Cat pet w/ redstone repulsor
+
+Gear (duo):
+- 4/4 Infernal Aurora
+- Hyperion or Spirit Sceptre with looting 7 and ultimate wise
+- Bloodshot belt
+- SOS flare (optional)
+- Enderman pet
 
 Hotm:
 - Efficient Miner
@@ -28,7 +33,7 @@ This method you are killing voidling fanatics in the Void Sepulture with a hyper
 I recommend finding a lobby with as few people in the Void Sepulture as possible.
 
 Gear:
-- 3/4 Infernal Aurora + Clover Helmet
+- 4/4 Infernal Aurora
 - Heroic Hyperion w/ looting 7
 - SOS Flare
 - Bloodshot Implosion Belt

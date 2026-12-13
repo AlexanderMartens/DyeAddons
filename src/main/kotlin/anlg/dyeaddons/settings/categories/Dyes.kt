@@ -32,7 +32,7 @@ object Dyes : CategoryKt("Dyes") {
 
     var partyCommandToggle by boolean(false) {
         this.name = Translated("Party Commands")
-        this.description = Translated("Enables party commands. Use !progress {dye} to get your total progress on a dye and how many you dropped, !dropped {dye} to get how many dyes you dropped, !since {dye} to get the progress since your last dye drop of that dye.")
+        this.description = Translated("Enables party commands. Use !progress {dye} to get your total progress on a dye and how many you dropped, !dropped {dye} to get how many dyes you dropped, !since {dye} to get the progress since your last dye drop of that dye, !rating or !rngrating {weighted/unweighted} to get RNG Rating, !dyeluck or !luck {weighted/unweighted} to get the luckiest/unluckiest dyes.")
         this.searchTerms = listOf(ModVersion.VERSION_0_5_2)
     }
 
@@ -228,6 +228,12 @@ object Dyes : CategoryKt("Dyes") {
         this.name = Translated("Clip Purchased Dyes")
         this.description = Translated("Saves medal clips for purchased dyes (Chocolate, Pure White/Black, Bingo Blue).")
         this.searchTerms = listOf(ModVersion.VERSION_0_4_0)
+    }
+
+    var medalClipPhoenix by boolean(false) {
+        this.name = Translated("Clip Phoenix Pets")
+        this.description = Translated("Saves a medal clip when you drop a phoenix pet.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_4)
     }
 
     var medalClipDurationSeconds by int(30) {

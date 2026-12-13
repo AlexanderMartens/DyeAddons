@@ -23,7 +23,10 @@ class BoneStatistics(
     Component.literal("Bone Dye"),
     listOf(
         StatisticField("Skeleton Kills", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Skeleton Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting", Parsers.INT, isLegacy = true)),
     Dye.BONE,
     requiresApi = true
 ) {
