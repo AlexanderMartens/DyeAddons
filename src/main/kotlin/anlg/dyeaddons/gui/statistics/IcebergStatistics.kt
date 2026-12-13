@@ -35,7 +35,14 @@ class IcebergStatistics(
         StatisticField("Legendary Sea Creatures (Lootshare)", Parsers.INT, true),
         StatisticField("Mythic Sea Creatures", Parsers.INT, true),
         StatisticField("Mythic Sea Creatures (Lootshare)", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Common/Uncommon Sea Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Rare/Epic Sea Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Legendary/Mythic Sea Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find on Common-Epic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Common-Epic", Parsers.INT, isLegacy = true),
+        StatisticField("Magic Find on Legendary-Mythic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Legendary-Mythic", Parsers.INT, isLegacy = true)),
     Dye.ICEBERG,
     requiresApi = true
 ) {

@@ -22,6 +22,7 @@ class FossilStatistics(
     Component.literal("Fossil Dye"),
     listOf(
         StatisticField("Suspicious Scrap Excavated", Parsers.INT, true),
+        StatisticField("Suspicious Scrap Excavated", Parsers.INT, true, isLegacy = true),
         StatisticField("Prehistorian Perk Level", Parsers.INT),
         StatisticField("At least one citrine in chisel", Parsers.BOOL),
         StatisticField("Number of onyx in chisel", Parsers.INT),

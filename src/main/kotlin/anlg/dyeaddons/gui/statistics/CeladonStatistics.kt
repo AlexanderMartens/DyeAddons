@@ -32,6 +32,8 @@ class CeladonStatistics(
         StatisticField("Leech Swarm Kills", Parsers.INT, true),
         StatisticField("Leech Swarm Kills (Lootshare)", Parsers.INT, true),
         StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Bacte Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Blobbercyst Kills", Parsers.INT, true, isLegacy = true),
         ),
     Dye.CELADON,
     requiresApi = true

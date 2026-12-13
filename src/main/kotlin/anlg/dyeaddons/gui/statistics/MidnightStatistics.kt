@@ -39,7 +39,17 @@ class MidnightStatistics(
         StatisticField("Bat Pinata Kills", Parsers.INT, true),
         StatisticField("Headless Horseman Kills", Parsers.INT, true),
         StatisticField("Headless Horseman (Lootshare)", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Common/Uncommon/Rare/Epic Sea Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Legendary/Mythic Sea Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Spooky Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Headless Horseman Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find on Common-Epic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Common-Epic", Parsers.INT, isLegacy = true),
+        StatisticField("Magic Find on Legendary-Mythic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Legendary-Mythic", Parsers.INT, isLegacy = true),
+        StatisticField("Magic Find on Horseman", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Horseman", Parsers.INT, isLegacy = true)),
     Dye.MIDNIGHT,
     requiresApi = true
 ) {

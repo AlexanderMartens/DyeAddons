@@ -26,7 +26,8 @@ class EmeraldStatistics(
         StatisticField("Uncommon Safari Critters Hunted", Parsers.INT, true),
         StatisticField("Rare Safari Critters Hunted", Parsers.INT, true),
         StatisticField("Epic Safari Critters Hunted", Parsers.INT, true),
-        StatisticField("Legendary Safari Critters Hunted", Parsers.INT, true)),
+        StatisticField("Legendary Safari Critters Hunted", Parsers.INT, true),
+        StatisticField("Emerald Blocks Mined", Parsers.INT, true, isLegacy = true),),
     Dye.EMERALD,
     requiresApi = true
 ) {

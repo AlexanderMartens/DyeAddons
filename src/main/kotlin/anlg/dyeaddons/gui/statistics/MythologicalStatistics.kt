@@ -35,7 +35,16 @@ class MythologicalStatistics(
         StatisticField("Legendary Mythological Creatures (Lootshare)", Parsers.INT, true),
         StatisticField("Mythic Mythological Creatures", Parsers.INT, true),
         StatisticField("Mythic Mythological Creatures (Lootshare)", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("Common/Uncommon Mythological Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Rare Mythological Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Epic Mythological Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Legendary Mythological Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Mythic Mythological Creature Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find on Common-Epic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Common-Epic", Parsers.INT, isLegacy = true),
+        StatisticField("Magic Find on Legendary-Mythic", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting on Legendary-Mythic", Parsers.INT, isLegacy = true)),
     Dye.MYTHOLOGICAL,
     requiresApi = true
 ) {

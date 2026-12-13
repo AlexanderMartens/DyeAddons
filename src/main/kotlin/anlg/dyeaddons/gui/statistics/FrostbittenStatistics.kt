@@ -24,6 +24,7 @@ class FrostbittenStatistics(
     listOf(
         StatisticField("Lapis Corpses Looted", Parsers.INT, true),
         StatisticField("Umber/Tungsten Corpses Looted", Parsers.INT, true),
+        StatisticField("Umber/Tungsten Corpses Looted", Parsers.INT, true, isLegacy = true),
         StatisticField("Vanguard Corpses Looted", Parsers.INT, true),
         StatisticField("Gifts from the Departed Perk", Parsers.INT),
         StatisticField("Frozen Corpse Milestone", Parsers.INT),

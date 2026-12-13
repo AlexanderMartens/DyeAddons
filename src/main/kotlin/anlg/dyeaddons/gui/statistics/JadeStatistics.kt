@@ -27,6 +27,7 @@ class JadeStatistics(
     Component.literal("Jade Dye"),
     listOf(
         StatisticField("Nucleus Runs Completed", Parsers.INT, true),
+        StatisticField("Nucleus Runs Completed", Parsers.INT, true, isLegacy = true),
         StatisticField("Mole Pet Level", Parsers.INT),
         StatisticField("High Roller Perk", Parsers.BOOL),
         StatisticField("Miner's Blessing HOTM Perk", Parsers.BOOL),

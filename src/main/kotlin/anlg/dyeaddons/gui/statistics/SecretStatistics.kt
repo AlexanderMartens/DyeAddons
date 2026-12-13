@@ -21,7 +21,8 @@ class SecretStatistics(
     height,
     Component.literal("Secret Dye"),
     listOf(
-        StatisticField("Catacombs Secrets Collected", Parsers.INT, true)),
+        StatisticField("Catacombs Secrets Collected", Parsers.INT, true),
+        StatisticField("Catacombs Secrets Collected", Parsers.INT, true, isLegacy = true)),
     Dye.SECRET,
     requiresApi = true
 ) {

@@ -25,6 +25,7 @@ class MangoStatistics(
         StatisticField("Fig Tree Gifts", Parsers.INT, true),
         StatisticField("Mangrove Tree Gifts", Parsers.INT, true),
         StatisticField("Helix Tree Gifts", Parsers.INT, true),
+        StatisticField("Logs Broken", Parsers.INT, true, isLegacy = true),
         ),
     Dye.MANGO,
     requiresApi = true

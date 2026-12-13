@@ -25,6 +25,7 @@ data class StatisticField(
     val key : String,
     val parser : (String) -> CalcValue,
     val isMultiplied : Boolean = false,
+    val isLegacy : Boolean = false,
 )
 
 abstract class AbstractStatistics(
@@ -59,26 +60,27 @@ abstract class AbstractStatistics(
         ) : Map<String, AbstractCalcWidget> {
 
             val widgets = fields.associate { field ->
-                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics[field.key]
+                val fieldName = "${field.key}${if (field.isLegacy) " (Legacy)" else ""}"
+                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics[fieldName]
 
                 when (field.parser) {
                     Parsers.BOOL -> {
-                        field.key to CheckboxCalcWidget(
+                        fieldName to CheckboxCalcWidget(
                             x,
                             y,
                             width,
                             25,
-                            Component.literal(field.key),
+                            Component.literal(fieldName),
                             defaultValue?.asBool() ?: false
                         )
                     }
                     else -> {
-                        field.key to EditTextCalcWidget(
+                        fieldName to EditTextCalcWidget(
                             x,
                             y,
                             width,
                             25,
-                            Component.literal(field.key),
+                            Component.literal(fieldName),
                             field.parser,
                             defaultValue = when (defaultValue) {
                                 is CalcValue.IntVal -> defaultValue.asInt()
@@ -105,13 +107,15 @@ abstract class AbstractStatistics(
             } else mutableMapOf()
 
             val multipliedStatsWidgets = fields.filter { it.isMultiplied }.map { field ->
-                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics["${field.key} (2x)"]
-                "${field.key} (2x)" to EditTextCalcWidget(
+                val fieldName = "${field.key} (2x)${if (field.isLegacy) " (Legacy)" else ""}"
+                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics[fieldName]
+
+                fieldName to EditTextCalcWidget(
                     x,
                     y,
                     width,
                     25,
-                    Component.literal("${field.key} (2x)"),
+                    Component.literal(fieldName),
                     field.parser,
                     true,
                     defaultValue = when (defaultValue) {
@@ -124,13 +128,15 @@ abstract class AbstractStatistics(
                         ?: ""
                 )
             } + fields.filter { it.isMultiplied }.map { field ->
-                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics["${field.key} (3x)"]
-                "${field.key} (3x)" to EditTextCalcWidget(
+                val fieldName = "${field.key} (3x)${if (field.isLegacy) " (Legacy)" else ""}"
+                val defaultValue = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics[fieldName]
+
+                fieldName to EditTextCalcWidget(
                     x,
                     y,
                     width,
                     25,
-                    Component.literal("${field.key} (3x)"),
+                    Component.literal(fieldName),
                     field.parser,
                     true,
                     defaultValue = when (defaultValue) {
@@ -145,7 +151,7 @@ abstract class AbstractStatistics(
             }
 
             val legacyWidget: Map<String, AbstractCalcWidget> =
-                if (ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics?.keys?.any { it.contains("(Legacy)") } ?: false) {
+                if (fields.any { it.isLegacy }) {
                 mapOf("Legacy" to DropDownCalcWidget(
                     x,
                     y,
@@ -156,52 +162,11 @@ abstract class AbstractStatistics(
                 ))
             } else mutableMapOf()
 
-            val legacyStatWidgets = ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.statistics?.filter { it.key.contains("(Legacy)") }
-                ?.map {
-                    when (it.value) {
-                        is CalcValue.BoolVal -> {
-                            it.key to CheckboxCalcWidget(
-                                x,
-                                y,
-                                width,
-                                25,
-                                Component.literal(it.key),
-                                it.value.asBool() ?: false
-                            )
-                        }
-                        else -> {
-                            it.key to EditTextCalcWidget(
-                                x,
-                                y,
-                                width,
-                                25,
-                                Component.literal(it.key),
-                                when (it.value) {
-                                    is CalcValue.IntVal -> Parsers.INT
-                                    is CalcValue.FloatVal -> Parsers.FLOAT
-                                    is CalcValue.BoolVal -> Parsers.BOOL
-                                    is CalcValue.LongVal -> Parsers.LONG
-                                    else -> Parsers.STRING
-                                },
-                                defaultValue = when (it.value) {
-                                    is CalcValue.IntVal -> it.value.asInt()
-                                    is CalcValue.FloatVal -> it.value.asFloat()
-                                    is CalcValue.BoolVal -> it.value.asBool()
-                                    is CalcValue.LongVal -> it.value.asLong()
-                                    else -> it.value.asString()
-                                }?.toString()
-                                    ?: ""
-                            )
-                        }
-                    }
-                } ?: listOf()
-
             return buildMap {
                 putAll(legacyWidget)
                 putAll(multiplierWidget)
                 putAll(multipliedStatsWidgets)
                 putAll(widgets)
-                putAll(legacyStatWidgets)
             }
         }
     }

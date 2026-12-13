@@ -27,7 +27,13 @@ class CyclamenStatistics(
         StatisticField("T2 Mob Kills", Parsers.INT, true),
         StatisticField("T3 Mob Kills", Parsers.INT, true),
         StatisticField("Miniboss Kills", Parsers.INT, true),
-        StatisticField("Magic Find", Parsers.FLOAT)),
+        StatisticField("Magic Find", Parsers.FLOAT),
+        StatisticField("1/10m Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("1/2.5m Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("1/250k Mob Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Miniboss Kills", Parsers.INT, true, isLegacy = true),
+        StatisticField("Magic Find", Parsers.FLOAT, isLegacy = true),
+        StatisticField("Looting", Parsers.INT, isLegacy = true)),
     Dye.CYCLAMEN,
     requiresApi = true
 ) {
