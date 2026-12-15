@@ -127,7 +127,8 @@ class DyesScreen(
         1,
         1,
         Component.literal("Use Meter"),
-        default = ConfigManager.data.config.meterProgressBar
+        default = ConfigManager.data.config.meterProgressBar,
+        hoverMessage = listOf(Component.literal("Replaces progress bar with rng meter progress").visualOrderText)
     )
 
     private val configButton = ActionButton(

@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.Checkbox
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
+import net.minecraft.util.FormattedCharSequence
 import java.awt.Color
 
 class CheckboxButton(
@@ -18,6 +19,7 @@ class CheckboxButton(
     message: Component,
     val padding : Int = 2,
     val default : Boolean = false,
+    var hoverMessage: List<FormattedCharSequence>? = null,
 ) : AbstractWidget(
     x,
     y,
@@ -62,6 +64,10 @@ class CheckboxButton(
         checkbox.width = width - padding * 2
         checkbox.height = height - padding * 2
         checkbox.adjustWidth(checkbox.width, textRenderer)
+
+        if (hoverMessage != null && isHovered) {
+            context.setTooltipForNextFrame(hoverMessage!!, mouseX, mouseY)
+        }
 
         checkbox.extractRenderState(context, mouseX, mouseY, a)
     }
