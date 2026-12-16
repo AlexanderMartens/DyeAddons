@@ -25,4 +25,6 @@ object InputUtils {
 
     fun isZeroKey(keyCode: Int): Boolean = keyCode == InputConstants.KEY_0
 
+    fun isNineKey(keyCode: Int): Boolean = keyCode == InputConstants.KEY_9
+
 }
