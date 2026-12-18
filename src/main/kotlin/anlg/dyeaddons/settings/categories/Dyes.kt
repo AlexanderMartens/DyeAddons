@@ -66,6 +66,12 @@ object Dyes : CategoryKt("Dyes") {
         this.searchTerms = listOf(ModVersion.VERSION_0_5_3)
     }
 
+    var dyeMessageOnShopDyesToggle by boolean(false) {
+        this.name = Translated("Dye message on purchased dyes")
+        this.description = Translated("Adds a dye drop message when you purchase a dye.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_6_0)
+    }
+
     init {
         separator {
             this.title = "Dye Animation"
