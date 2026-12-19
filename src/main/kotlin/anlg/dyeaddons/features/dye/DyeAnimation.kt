@@ -22,8 +22,10 @@ import net.minecraft.world.phys.Vec3
 import org.joml.Quaternionf
 import java.awt.Color
 import java.util.UUID
+import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
+import kotlin.random.Random
 
 object DyeAnimation : HudElement {
 
@@ -75,6 +77,7 @@ object DyeAnimation : HudElement {
     private var animationTimeline = -1f
     private var lastFrameTimestamp = 0L // Time in nanoseconds
     private const val ANIMATION_LENGTH = 40f
+    private var modelAngle = Random.nextDouble(0.0, 2 * Math.PI)
 
     private var item: ItemStack? = null
 
@@ -112,6 +115,7 @@ object DyeAnimation : HudElement {
         animationTimeline = 0f
         lastFrameTimestamp = System.nanoTime()
         item = itemStack
+        modelAngle = Random.nextDouble(0.0, 2 * Math.PI)
     }
 
     override fun extractRenderState(
@@ -135,9 +139,15 @@ object DyeAnimation : HudElement {
             0
         )
 
+        val xVel = sin(modelAngle)
+        val yVel = cos(modelAngle)
+        val posScale = 25.0
+        val xPos = sin(((animationTimeline / ANIMATION_LENGTH - 0.5) * 2).pow(2) * Math.PI) * xVel * posScale
+        val yPos = sin(((animationTimeline / ANIMATION_LENGTH - 0.5) * 2).pow(2) * Math.PI) * yVel * posScale
+
         context.guiRenderState.addGuiElement(RaysRenderState(
-            context.guiWidth() / 2,
-            context.guiHeight() / 2,
+            context.guiWidth() / 2 + xPos.toInt(),
+            context.guiHeight() / 2 + yPos.toInt(),
             sin(animationTimeline * Math.PI / ANIMATION_LENGTH).toFloat() * context.guiWidth() / 4f,
             animationTimeline / 40f,
             16,
@@ -148,11 +158,12 @@ object DyeAnimation : HudElement {
         context.guiRenderState.addPicturesInPictureState(
             ItemPipRenderState(
                 item = itemRenderState,
-                translation = Vec3(0.0, 0.0, 1.0),
+                translation = Vec3(xPos, yPos, 1.0),
                 rotation = Quaternionf()
                     .rotateY(((animationTimeline - ANIMATION_LENGTH / 2f) / ANIMATION_LENGTH * 4f).pow(3) / 2f +
                             (animationTimeline - ANIMATION_LENGTH / 2f) / ANIMATION_LENGTH * 2f)
-                    .rotateX(sin(animationTimeline / 15f) * 0.2f),
+                    .rotateX(sin(animationTimeline / 15f) * 0.2f)
+                    .rotateZ(sin(2 * Math.PI.toFloat() * animationTimeline / ANIMATION_LENGTH) / 10f),
                 modelScale = sin(animationTimeline * Math.PI / ANIMATION_LENGTH).toFloat() * itemScale,
                 0,
                 0,
