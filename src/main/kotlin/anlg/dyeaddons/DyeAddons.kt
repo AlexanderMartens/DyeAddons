@@ -16,6 +16,7 @@ import anlg.dyeaddons.features.dye.MuteDyeSound
 import anlg.dyeaddons.features.dye.PhoenixPetClip
 import anlg.dyeaddons.features.dye.RealDyeOddsMessage
 import anlg.dyeaddons.features.dye.ShopDyeMessage
+import anlg.dyeaddons.features.qol.BachelorRoseReminder
 import anlg.dyeaddons.features.qol.HellwispTimer
 import anlg.dyeaddons.features.qol.OfflineVisitorTimer
 import anlg.dyeaddons.features.qol.PuddleJumperTimer
@@ -159,6 +160,7 @@ class DyeAddons : ClientModInitializer {
 		PhoenixPetClip.init()
 		MuteDyeSound.init()
 		ShopDyeMessage.init()
+		BachelorRoseReminder.init()
 
 		// Rendering
 		HudElementRegistry.attachElementBefore(

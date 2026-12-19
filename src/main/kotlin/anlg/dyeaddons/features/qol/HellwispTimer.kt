@@ -9,6 +9,7 @@ import anlg.dyeaddons.events.models.ServerTickEvent
 import anlg.dyeaddons.gui.overlay.OverlayRegistry
 import anlg.dyeaddons.gui.overlay.TextOverlayData
 import anlg.dyeaddons.gui.overlay.TextOverlayProvider
+import anlg.dyeaddons.settings.categories.QOL
 import anlg.dyeaddons.utils.SkyblockUtils
 import anlg.dyeaddons.utils.SkyblockUtils.isInZone
 import anlg.dyeaddons.utils.SoundUtils
@@ -61,7 +62,7 @@ object HellwispTimer : TextOverlayProvider {
 
         if (hellwispTimer < 3 * 20) {
             hellwispTimer = 12 * 20
-            SoundUtils.playSound()
+            if (QOL.hellwispTimerToggle) SoundUtils.playSound()
         }
     }
 
