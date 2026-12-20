@@ -69,7 +69,7 @@ object Dyes : CategoryKt("Dyes") {
     var dyeMessageOnShopDyesToggle by boolean(false) {
         this.name = Translated("Dye message on purchased dyes")
         this.description = Translated("Adds a dye drop message when you purchase a dye.")
-        this.searchTerms = listOf(ModVersion.VERSION_0_6_0)
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_5)
     }
 
     init {
@@ -202,13 +202,13 @@ object Dyes : CategoryKt("Dyes") {
     var witnessedDyeSoundToggle by boolean(false) {
         this.name = Translated("Play witnessed dye sound")
         this.description = Translated("Plays the witnessed dye sound when getting a dye. Best paired with muting original dye sound.")
-        this.searchTerms = listOf(ModVersion.VERSION_0_6_0)
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_5)
     }
 
     var muteDyeSound by boolean(false) {
         this.name = Translated("Mute Original Dye Sound")
         this.description = Translated("Mutes the sounds hypixel plays when dropping a dye.")
-        this.searchTerms = listOf(ModVersion.VERSION_0_6_0)
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_5)
     }
 
     init {

@@ -6,6 +6,7 @@ import anlg.dyeaddons.config.DyeMultiplier
 import anlg.dyeaddons.config.ProfileStorage
 import anlg.dyeaddons.data.Dye
 import anlg.dyeaddons.events.EventBus
+import anlg.dyeaddons.events.models.ActionBarEvent
 import anlg.dyeaddons.events.models.ChatEvent
 import anlg.dyeaddons.events.models.EntityHitEvent
 import anlg.dyeaddons.events.models.MobKillEvent
@@ -22,6 +23,8 @@ object CeladonTracker {
 
     private val BLOBBERCYST_PATTERN = Regex("""§aBlobbercyst §ekilled by (?:§.\[[^]]+]\s)?([A-Za-z0-9_]+)§e!""")
 
+    private val COMBAT_XP_PATTERN = Regex("""\+[\d.]+ Combat""")
+
     private enum class CeladonMob(val baseChance: Double) {
         BACTE(dye.getDropRate("Bacte")),
         BLOBBERCYST(dye.getDropRate("Blobbercyst")),
@@ -29,6 +32,12 @@ object CeladonTracker {
         LEECH_ALPHA(dye.getDropRate("Leech Alpha")),
         LEECH_SWARM(dye.getDropRate("Leech Swarm")),
     }
+
+    private data class KilledMob(
+        val mobType: CeladonMob,
+        val lootshare: Boolean,
+        val tickKilled: Int,
+    )
 
     private val celadonMobs = listOf(
         "Bacte",
@@ -38,14 +47,18 @@ object CeladonTracker {
     )
 
     private val hitMobs: MutableMap<Int, Int> = mutableMapOf() // armorstand id to last time it was hit
+    private val killedMobs: MutableList<KilledMob> = mutableListOf()
 
     private var tickCounter = 0
-    private const val TICK_WINDOW = 5
+    private const val HIT_TICK_WINDOW = 5
+
+    private val lock = Any()
 
     fun init() {
         EventBus.subscribe(ChatEvent::class, ::onChat)
         EventBus.subscribe(MobKillEvent::class, ::onMobKill)
         EventBus.subscribe(EntityHitEvent::class, ::onEntityHit)
+        EventBus.subscribe(ActionBarEvent::class, ::onActionBar)
         EventBus.subscribe(ServerTickEvent::class, ::onServerTick)
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChange)
     }
@@ -68,7 +81,7 @@ object CeladonTracker {
             !SkyblockUtils.isInSkyblock() ||
             SkyblockUtils.getWorldName() != "The Rift") return
 
-        val lootshare = hitMobs[event.armorStand?.id]?.let { it < tickCounter - TICK_WINDOW } ?: true
+        val lootshare = hitMobs[event.armorStand?.id]?.let { it < tickCounter - HIT_TICK_WINDOW } ?: true
 
         val mobType = when (event.mobName) {
             "Leech Alpha" -> {
@@ -85,11 +98,16 @@ object CeladonTracker {
             }
             else -> return
         }
-        //DyeAddons.debug("Detected kill: $mobType, lootshare $lootshare, difference: ${tickCounter - (hitMobs[event.armorStand?.id] ?: 0)}")
+        //DyeAddons.debug("Detected kill: $mobType, lootshare $lootshare, difference: ${tickCounter - (hitMobs[event.armorStand?.id] ?: 0)}, tick: $tickCounter")
 
-        updateDyeStats(mobType, lootshare)
-        updateDyeProgress(mobType, lootshare)
         hitMobs.remove(event.armorStand?.id)
+        synchronized(lock) {
+            killedMobs.add(KilledMob(
+                mobType,
+                lootshare,
+                tickCounter,
+            ))
+        }
     }
 
     private fun onEntityHit(event: EntityHitEvent) {
@@ -103,12 +121,33 @@ object CeladonTracker {
         hitMobs[event.entity.id + 1] = tickCounter + SkyblockUtils.averagePing.toInt() / 20 + 1
     }
 
+    private fun onActionBar(event: ActionBarEvent) {
+        if (!SkyblockUtils.hypixelMain ||
+            !SkyblockUtils.isInSkyblock() ||
+            SkyblockUtils.getWorldName() != "The Rift") return
+
+        val gotCombatXp = COMBAT_XP_PATTERN.containsMatchIn(event.unformattedText)
+
+        val justKilledMobs = synchronized(lock) {
+            killedMobs.toList().also { killedMobs.clear() }
+        }
+
+        justKilledMobs.forEach { mob ->
+            val lootshare = mob.lootshare || !gotCombatXp
+            updateDyeStats(mob.mobType, lootshare)
+            updateDyeProgress(mob.mobType, lootshare)
+            //DyeAddons.debug("Detected kill: ${mob.mobType}, lootshare $lootshare, gotCombatXp: $gotCombatXp")
+        }
+
+    }
+
     private fun onServerTick(@Suppress("UNUSED_PARAMETER") event: ServerTickEvent) {
         tickCounter = event.tick
     }
 
     private fun onWorldChange(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         hitMobs.clear()
+        killedMobs.clear()
     }
 
     private fun updateDyeStats(mobType : CeladonMob, lootshare: Boolean) {

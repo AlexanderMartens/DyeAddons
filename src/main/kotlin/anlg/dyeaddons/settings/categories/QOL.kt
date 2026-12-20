@@ -90,7 +90,7 @@ object QOL : CategoryKt("QOL") {
     var bachelorRoseReminder by boolean(false) {
         this.name = Translated("Bachelor's Rose Reminder")
         this.description = Translated("Plays an announcement when you can use a bachelor's rose.")
-        this.searchTerms = listOf(ModVersion.VERSION_0_6_0)
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_5)
     }
 
     var offlineVisitorsOutsideSkyblock by boolean(false) {
