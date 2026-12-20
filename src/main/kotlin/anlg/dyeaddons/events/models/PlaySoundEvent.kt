@@ -9,6 +9,7 @@ data class SoundPlayEvent(
     val x: Double,
     val y: Double,
     val z: Double,
+    var isCanceled: Boolean = false,
 ) {
     val name = sound.identifier.toString().removePrefix("minecraft:")
 }

@@ -11,18 +11,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SoundEngine.class)
 public class SoundEngineMixin {
-	@Inject(at = @At(value = "INVOKE", target = "Ljava/util/List;isEmpty()Z"), method = "play")
+	@Inject(method = "play", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/sounds/SoundInstance;getVolume()F"), cancellable = true)
 	private void dyeaddons$onPlay(SoundInstance instance, CallbackInfoReturnable<SoundEngine.PlayResult> cir) {
-		if (instance == null) return;
-		EventBus.INSTANCE.publish(
-				new SoundPlayEvent(
-						instance,
-						instance.getVolume(),
-						instance.getPitch(),
-						instance.getX(),
-						instance.getY(),
-						instance.getZ()
-				)
-		);
+		SoundPlayEvent event = new SoundPlayEvent(
+				instance,
+				instance.getVolume(),
+				instance.getPitch(),
+				instance.getX(),
+				instance.getY(),
+				instance.getZ(),
+				false);
+		EventBus.INSTANCE.publish(event);
+		if (event.isCanceled()) {
+			cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);
+		}
 	}
 }

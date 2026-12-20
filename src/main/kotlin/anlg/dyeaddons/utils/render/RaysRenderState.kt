@@ -52,11 +52,11 @@ data class RaysRenderState(
             val y2 = y + sin(rightAngle) * radius
 
             if (i % 2 == 0) {
-                vertexConsumer.addVertex(x.toFloat(), y.toFloat(), 0f).setColor(color.setAlpha(155))
+                vertexConsumer.addVertex(x.toFloat(), y.toFloat(), 0f).setColor(color.setAlpha(200))
                 vertexConsumer.addVertex(x2, y2, 0f).setColor(color.setAlpha(0))
                 vertexConsumer.addVertex(x1, y1, 0f).setColor(color.setAlpha(0))
             } else {
-                vertexConsumer.addVertex(x.toFloat(), y.toFloat(), 0f).setColor(Color(255, 255, 255, 55).rgb)
+                vertexConsumer.addVertex(x.toFloat(), y.toFloat(), 0f).setColor(Color(255, 255, 255, 100).rgb)
                 vertexConsumer.addVertex(x2, y2, 0f).setColor(0xFFFFFF)
                 vertexConsumer.addVertex(x1, y1, 0f).setColor(0xFFFFFF)
             }

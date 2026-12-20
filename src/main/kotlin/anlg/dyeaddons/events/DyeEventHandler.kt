@@ -4,6 +4,7 @@ import anlg.dyeaddons.DyeAddons
 import anlg.dyeaddons.config.*
 import anlg.dyeaddons.data.ColorCodes.*
 import anlg.dyeaddons.data.Dye
+import anlg.dyeaddons.data.Sounds
 import anlg.dyeaddons.events.models.ChatEvent
 import anlg.dyeaddons.events.models.InventoryOpenEvent
 import anlg.dyeaddons.features.dye.DyeAnimation
@@ -98,6 +99,14 @@ object DyeEventHandler {
             DyeAnimation.playDyeAnimation(dye)
         }
 
+        if (Dyes.customDyeSound != "" && (buyMatch == null || Dyes.customDyeSoundOnBoughtDyes)) {
+            SoundUtils.playCustomUserSound(Dyes.customDyeSound)
+        }
+
+        if (Dyes.witnessedDyeSoundToggle && (buyMatch == null || Dyes.customDyeSoundOnBoughtDyes)) {
+            SoundUtils.playCustomSound(Sounds.WITNESSED_DYE)
+        }
+
         ProfileStorage.lastPlayedProfile()?.dyeData[dye]?.let {
             // Increment Dropped
             it.dropped++
@@ -151,16 +160,11 @@ object DyeEventHandler {
                 }
             }
 
-            // Add to dyesDropped and play custom sound
+            // Add to dyesDropped
             if (!dye.isShopDye()) {
                 it.dyesDropped.add(DyeDropped(System.currentTimeMillis(), it.progress))
-
-                if (Dyes.customDyeSound != "") SoundUtils.playCustomUserSound(Dyes.customDyeSound)
             } else {
                 it.dyesDropped.add(DyeDropped(System.currentTimeMillis(), it.dropped.toDouble()))
-
-                if (Dyes.customDyeSoundOnBoughtDyes && Dyes.customDyeSound != "")
-                    SoundUtils.playCustomUserSound(Dyes.customDyeSound)
             }
             // Add a 2nd dye if doubled
             if (archfiendModifier == 2) {

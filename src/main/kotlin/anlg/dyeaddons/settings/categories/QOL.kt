@@ -87,6 +87,12 @@ object QOL : CategoryKt("QOL") {
         this.slider = true
     }
 
+    var bachelorRoseReminder by boolean(false) {
+        this.name = Translated("Bachelor's Rose Reminder")
+        this.description = Translated("Plays an announcement when you can use a bachelor's rose.")
+        this.searchTerms = listOf(ModVersion.VERSION_0_5_5)
+    }
+
     var offlineVisitorsOutsideSkyblock by boolean(false) {
         this.name = Translated("Show announcement outside skyblock")
         this.description = Translated("Whether or not to play the announcement outside of skyblock.")

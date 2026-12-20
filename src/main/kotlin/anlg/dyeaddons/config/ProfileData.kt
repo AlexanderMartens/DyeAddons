@@ -29,6 +29,7 @@ class ProfileData {
     val dyeModifiers : MutableMap<String, Int> = mutableMapOf()
     val rngMeters : MutableMap<String, MeterData> = mutableMapOf()
     var visitorData : List<VisitorData> = listOf()
+    var lastBachelorRose : Long = 0
     val uniqueDyes : Int get() = dyeData.count { it.value.dropped >= 1 }
     val rotationData : MutableMap<Int, RotationData> = mutableMapOf()
     var gamemode : Gamemode? = null
